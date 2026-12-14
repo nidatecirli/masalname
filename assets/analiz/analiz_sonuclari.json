@@ -1,0 +1,397 @@
+{
+ "ozet": {
+  "masal": 12,
+  "kelime": 1755,
+  "cumle": 169,
+  "benzersiz": 959,
+  "ort_cumle": 10.4
+ },
+ "en_sik": [
+  [
+   "tilki",
+   17
+  ],
+  [
+   "yavru",
+   15
+  ],
+  [
+   "düşünmüş",
+   12
+  ],
+  [
+   "küçük",
+   12
+  ],
+  [
+   "aslan",
+   12
+  ],
+  [
+   "adam",
+   10
+  ],
+  [
+   "padişah",
+   9
+  ],
+  [
+   "anlamış",
+   9
+  ],
+  [
+   "yardım",
+   9
+  ],
+  [
+   "genç",
+   8
+  ],
+  [
+   "köylü",
+   8
+  ],
+  [
+   "kaplumbağa",
+   8
+  ]
+ ],
+ "temalar": [
+  "Akıl",
+  "İyilik",
+  "Korku",
+  "Hırs",
+  "Aile"
+ ],
+ "masallar": {
+  "yalanci": {
+   "kelime": 157,
+   "cumle": 16,
+   "cesitlilik": 0.758,
+   "anahtar": [
+    "yalan",
+    "padişah",
+    "duyulmamış",
+    "anlattıklarına",
+    "eğlenceyi",
+    "değirmene"
+   ],
+   "yakin": "mercimek",
+   "yakin_puan": 0.102,
+   "tema": [
+    2.55,
+    0.0,
+    1.27,
+    2.55,
+    1.91
+   ],
+   "galaksi": [
+    37.6,
+    0.0
+   ]
+  },
+  "ayi-enik": {
+   "kelime": 150,
+   "cumle": 15,
+   "cesitlilik": 0.8,
+   "anahtar": [
+    "ayı",
+    "baykuşun",
+    "yavru",
+    "sahibine",
+    "uzaklaşıp",
+    "sözleri"
+   ],
+   "yakin": "akli-kit",
+   "yakin_puan": 0.109,
+   "tema": [
+    3.33,
+    0.0,
+    3.33,
+    0.0,
+    4.67
+   ],
+   "galaksi": [
+    61.2,
+    23.7
+   ]
+  },
+  "balikci": {
+   "kelime": 155,
+   "cumle": 13,
+   "cesitlilik": 0.774,
+   "anahtar": [
+    "balıkçı",
+    "deniz",
+    "kızı",
+    "yemek",
+    "evine",
+    "ailesi"
+   ],
+   "yakin": "kunduraci",
+   "yakin_puan": 0.119,
+   "tema": [
+    1.29,
+    1.29,
+    0.65,
+    4.52,
+    7.74
+   ],
+   "galaksi": [
+    9.6,
+    87.8
+   ]
+  },
+  "kurt-kus-sincap": {
+   "kelime": 134,
+   "cumle": 14,
+   "cesitlilik": 0.754,
+   "anahtar": [
+    "kuş",
+    "anne",
+    "sincap",
+    "kurt",
+    "yavru",
+    "yuvasına"
+   ],
+   "yakin": "akli-kit",
+   "yakin_puan": 0.098,
+   "tema": [
+    0.75,
+    2.99,
+    0.75,
+    0.0,
+    8.96
+   ],
+   "galaksi": [
+    62.6,
+    43.0
+   ]
+  },
+  "uc-saka": {
+   "kelime": 163,
+   "cumle": 15,
+   "cesitlilik": 0.804,
+   "anahtar": [
+    "köylü",
+    "mustafa",
+    "keçisini",
+    "çıngırağı",
+    "kuyuya",
+    "şaka"
+   ],
+   "yakin": "inatci-keci",
+   "yakin_puan": 0.095,
+   "tema": [
+    3.07,
+    0.0,
+    0.61,
+    1.84,
+    0.0
+   ],
+   "galaksi": [
+    49.2,
+    72.2
+   ]
+  },
+  "ormanci": {
+   "kelime": 132,
+   "cumle": 14,
+   "cesitlilik": 0.765,
+   "anahtar": [
+    "ormancı",
+    "aslan",
+    "bağlanmasını",
+    "gücüne",
+    "kedinin",
+    "araçların"
+   ],
+   "yakin": "inatci-keci",
+   "yakin_puan": 0.113,
+   "tema": [
+    1.52,
+    0.0,
+    2.27,
+    0.76,
+    0.0
+   ],
+   "galaksi": [
+    89.2,
+    58.8
+   ]
+  },
+  "kaplumbaga": {
+   "kelime": 121,
+   "cumle": 13,
+   "cesitlilik": 0.802,
+   "anahtar": [
+    "kaplumbağa",
+    "tilki",
+    "ekinleri",
+    "hakkını",
+    "hızlı",
+    "kabuğuna"
+   ],
+   "yakin": "inatci-keci",
+   "yakin_puan": 0.156,
+   "tema": [
+    2.48,
+    1.65,
+    0.0,
+    0.83,
+    0.83
+   ],
+   "galaksi": [
+    86.9,
+    100.0
+   ]
+  },
+  "kunduraci": {
+   "kelime": 132,
+   "cumle": 13,
+   "cesitlilik": 0.773,
+   "anahtar": [
+    "ayakkabı",
+    "kunduracı",
+    "tezgâha",
+    "karısı",
+    "deriler",
+    "dükkâna"
+   ],
+   "yakin": "balikci",
+   "yakin_puan": 0.119,
+   "tema": [
+    0.0,
+    5.3,
+    0.0,
+    3.03,
+    2.27
+   ],
+   "galaksi": [
+    3.8,
+    89.2
+   ]
+  },
+  "inatci-keci": {
+   "kelime": 154,
+   "cumle": 15,
+   "cesitlilik": 0.805,
+   "anahtar": [
+    "keçi",
+    "tilki",
+    "aslan",
+    "şelaleye",
+    "yolu",
+    "tehlikeyi"
+   ],
+   "yakin": "kaplumbaga",
+   "yakin_puan": 0.156,
+   "tema": [
+    2.6,
+    0.0,
+    2.6,
+    0.65,
+    0.0
+   ],
+   "galaksi": [
+    100.0,
+    88.2
+   ]
+  },
+  "akli-kit": {
+   "kelime": 150,
+   "cumle": 15,
+   "cesitlilik": 0.733,
+   "anahtar": [
+    "bahçe",
+    "adam",
+    "bilge",
+    "sahibine",
+    "kurt",
+    "ağaçlarla"
+   ],
+   "yakin": "ayi-enik",
+   "yakin_puan": 0.109,
+   "tema": [
+    1.33,
+    0.0,
+    1.33,
+    4.0,
+    0.0
+   ],
+   "galaksi": [
+    79.4,
+    18.6
+   ]
+  },
+  "tokmagim": {
+   "kelime": 155,
+   "cumle": 13,
+   "cesitlilik": 0.806,
+   "anahtar": [
+    "yılan",
+    "hükümdarı",
+    "genç",
+    "yavru",
+    "sorunca",
+    "kurtarmak"
+   ],
+   "yakin": "mercimek",
+   "yakin_puan": 0.149,
+   "tema": [
+    0.65,
+    3.87,
+    0.0,
+    5.16,
+    9.03
+   ],
+   "galaksi": [
+    0.0,
+    59.6
+   ]
+  },
+  "mercimek": {
+   "kelime": 152,
+   "cumle": 13,
+   "cesitlilik": 0.783,
+   "anahtar": [
+    "çocuk",
+    "kartal",
+    "mercimek",
+    "gelmesinden",
+    "ailesi",
+    "padişah"
+   ],
+   "yakin": "tokmagim",
+   "yakin_puan": 0.149,
+   "tema": [
+    2.63,
+    1.32,
+    0.66,
+    4.61,
+    11.84
+   ],
+   "galaksi": [
+    8.9,
+    41.8
+   ]
+  }
+ },
+ "en_benzer": [
+  [
+   "Kaplumbağa ile Tilki",
+   "İnatçı Keçi",
+   0.156
+  ],
+  [
+   "Vur Tokmağım Vur",
+   "Hazinenin Kapısını Açan Mercimek Çocuk",
+   0.149
+  ],
+  [
+   "Balıkçı ile Deniz Kızı",
+   "Yoksul Kunduracı",
+   0.119
+  ]
+ ]
+}

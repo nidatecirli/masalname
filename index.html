@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0b20">
-<meta name="description" content="Anadolu masallarını yıldız haritası üzerinde keşfet. MASALNAME, kaybolan hikâyeler için büyülü bir dijital atlas.">
+<meta name="description" content="Anadolu masallarını yıldız haritası üzerinde keşfet; masalların dilini metin analiziyle incele, karakterlerini Vikipedi ansiklopedisinden tanı. MASALNAME, kaybolan hikâyeler için büyülü bir dijital atlas.">
 <title>MASALNAME — Kaybolan Hikâyeler Atlası</title>
 <style>
 :root{--night:#0b0b20;--night2:#141331;--night3:#211c46;--gold:#f3d47b;--pink:#f18ab2;--mint:#a2e9dd;--lilac:#c9b8ff;--paper:#f5f0e7;--ink:#17152c;--muted:#a9a3c2;--line:#ffffff25;--serif:Georgia,"Times New Roman",serif;--sans:Arial,Helvetica,sans-serif}
@@ -65,6 +65,112 @@
 @media(max-width:900px){.mood-choices{grid-template-columns:repeat(3,minmax(0,1fr))}.mood-choice{min-height:100px}.passport-card{grid-template-columns:1fr;gap:23px}.passport-stamps{max-width:620px;width:100%;margin-bottom:10px}}
 @media(max-width:650px){.mood-section{padding:57px 0 60px}.mood-intro{display:block}.mood-intro h2{font-size:clamp(42px,11vw,58px)}.mood-intro>p{margin-top:14px;max-width:360px}.mood-choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.mood-choice{min-height:102px;padding:12px}.mood-choice strong{font-size:16px}.mood-choice small{font-size:7px}.passport-section{padding-bottom:40px}.passport-card{gap:22px;padding:19px}.passport-metrics{gap:20px}.passport-stamps{gap:7px}.passport-stamp{font-size:20px}.passport-stamp:after{font-size:5px}.reader-top-actions{gap:5px}.reader-top .reader-favorite{padding:8px 7px;font-size:8px}.daily-note{max-width:290px}.daily-note button strong{font-size:14px}}
 
+/* FINAL — Yıldız tozu (metin analizi), masal galaksisi, tema pusulası ve Vikipedi ansiklopedisi */
+.dust-section{background:radial-gradient(ellipse at 15% 10%,#2a1f4f80,transparent 50%),linear-gradient(180deg,#0b0b20,#0e0d24);border-top:1px solid #ffffff10}
+.dust-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:9px}
+.dust-stat{border:1px solid #c9b8ff26;background:#15132e;padding:20px 20px 18px;position:relative;overflow:hidden}
+.dust-stat strong{display:block;font:normal clamp(34px,4vw,52px)/1 var(--serif);letter-spacing:-.04em;color:var(--gold)}
+.dust-stat span{display:block;margin-top:9px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#a9a3c2;font-weight:800}
+.dust-stat:after{content:"✦";position:absolute;right:16px;top:14px;color:#c9b8ff30;font-size:14px}
+.dust-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:9px;margin-bottom:9px}
+.dust-panel{border:1px solid #c9b8ff26;background:#15132e;padding:clamp(20px,3vw,32px);position:relative}
+.dust-panel h3{font:normal clamp(26px,3vw,36px)/1.02 var(--serif);letter-spacing:-.04em;margin:10px 0 8px}
+.dust-panel h3 em{color:var(--pink);font-weight:normal}
+.dust-note{font-size:12px;line-height:1.8;color:#a9a3c2;margin:0 0 20px;max-width:560px}
+.word-bars{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.word-bar{display:grid;grid-template-columns:96px 1fr 30px;align-items:center;gap:12px;font-size:12px;color:#e9e4f7}
+.word-bar button{all:unset;cursor:pointer;font:normal 15px var(--serif);text-align:right;color:#f1ecff;border-bottom:1px dotted transparent}
+.word-bar button:hover,.word-bar button:focus-visible{color:var(--gold);border-bottom-color:var(--gold)}
+.word-track{height:10px;background:#ffffff0d;position:relative}
+.word-fill{display:block;height:100%;width:var(--w);background:linear-gradient(90deg,#f3d47b70,var(--gold));border-radius:0 4px 4px 0;transition:width .8s}
+.word-bar b{font-weight:normal;color:#a9a3c2;font-size:11px;text-align:right}
+.cloud-figure{margin:0;display:grid;place-items:center;gap:12px}
+.cloud-figure img{width:min(100%,430px);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #f3d47b40,0 0 0 12px #0b0b20,0 0 0 13px #c9b8ff22,0 0 70px #a892ff1c}
+.cloud-figure figcaption{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#8f88ad;text-align:center}
+.galaxy-panel{margin-bottom:9px}
+.galaxy-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.galaxy-legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 18px;padding:0;list-style:none;font-size:10px;letter-spacing:.08em;color:#c9c2e0}
+.galaxy-legend li{display:flex;align-items:center;gap:7px}
+.galaxy-legend i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.galaxy{position:relative;height:460px;border:1px solid #ffffff12;background:radial-gradient(circle at 50% 50%,#2a2156 0,#15132e 55%,#100f26);overflow:hidden}
+.galaxy svg{position:absolute;inset:0;width:100%;height:100%}
+.galaxy-star{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);background:transparent;border:0;color:#efeaff;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;z-index:2;max-width:150px}
+.galaxy-star .dot{width:var(--s);height:var(--s);border-radius:50%;background:var(--c);box-shadow:0 0 0 2px #15132e,0 0 22px var(--c);transition:transform .25s}
+.galaxy-star .lbl{font:normal 12px/1.2 var(--serif);text-align:center;text-shadow:0 1px 8px #0b0b20}
+.galaxy-star.lbl-up{flex-direction:column-reverse}
+.galaxy-star:hover .dot,.galaxy-star:focus-visible .dot{transform:scale(1.35)}
+.galaxy-star:hover .lbl,.galaxy-star:focus-visible .lbl{color:var(--gold)}
+.galaxy-tip{position:absolute;z-index:4;pointer-events:none;min-width:190px;max-width:250px;background:#0b0b20f2;border:1px solid #f3d47b55;padding:11px 13px;font-size:11px;line-height:1.6;color:#d9d2ef;opacity:0;transform:translateY(6px);transition:opacity .15s,transform .15s}
+.galaxy-tip.show{opacity:1;transform:none}
+.galaxy-tip strong{display:block;font:normal 15px var(--serif);color:var(--gold);margin-bottom:3px}
+.galaxy-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:14px;font-size:11px;color:#9891b5;line-height:1.7}
+.theme-panel{overflow-x:auto}
+.theme-table{width:100%;border-collapse:separate;border-spacing:3px;min-width:560px}
+.theme-table th{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#a9a3c2;font-weight:800;padding:6px 4px;text-align:center}
+.theme-table th:first-child{text-align:left}
+.theme-table td{height:38px;text-align:center;font-size:11px;color:#f5f0ff;background:rgba(162,233,221,var(--a));position:relative}
+.theme-table td.max{box-shadow:inset 0 0 0 1px var(--mint)}
+.theme-table td.max:after{content:"✦";position:absolute;top:3px;right:5px;font-size:8px;color:var(--gold)}
+.theme-table td:first-child{background:transparent;text-align:left;padding-right:10px}
+.theme-table td:first-child button{all:unset;cursor:pointer;font:normal 15px var(--serif);color:#f1ecff}
+.theme-table td:first-child button:hover,.theme-table td:first-child button:focus-visible{color:var(--gold)}
+.dust-links{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:26px}
+/* Okuma penceresindeki yıldız tozu (açık kâğıt zemin üzerinde) */
+.reader-dust{margin-top:34px;padding-top:26px;border-top:1px dashed #b9aa8a}
+.reader-dust h4{margin:0 0 12px;font:normal 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#8a5e74;font-weight:800}
+.reader-dust .dust-row{margin-bottom:24px}
+.chip-list{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1px solid #c2b392;background:#efe6d3;color:#3b3550;padding:7px 11px;font:normal 14px var(--serif);transition:background .2s,border-color .2s}
+.chip:hover,.chip:focus-visible{background:#f3d47b;border-color:#b48c2c}
+.chip.char{background:#ece4f6;border-color:#b6a6d3}
+.chip.char:hover,.chip.char:focus-visible,.chip.char[aria-pressed="true"]{background:#c9b8ff;border-color:#7a64ad}
+.mini-themes{display:grid;gap:6px;max-width:430px}
+.mini-theme{display:grid;grid-template-columns:62px 1fr 34px;gap:10px;align-items:center;font-size:12px;color:#4c4560}
+.mini-theme span:nth-child(2){height:7px;background:#e3d9c4;position:relative}
+.mini-theme span:nth-child(2) i{position:absolute;inset:0 auto 0 0;width:var(--w);background:#6e9f97;border-radius:0 4px 4px 0}
+.near-star{display:inline-flex;align-items:center;gap:10px;border:1px solid #af6b8c80;background:transparent;color:#6e3b56;padding:10px 14px;font:normal 15px var(--serif)}
+.near-star:hover,.near-star:focus-visible{background:#f18ab226}
+.near-star small{font:11px var(--sans);color:#7a6f80}
+.wiki-slot:empty{display:none}
+/* Ansiklopedi (Vikipedi API) */
+.wiki-section{background:linear-gradient(180deg,#0e0d24,#0b0b20)}
+.wiki-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:9px}
+.api-explain{font-size:12px;line-height:1.85;color:#b3acd0}
+.api-explain p{margin:0 0 14px}
+.api-explain code{font-size:11px;background:#0b0b20;border:1px solid #ffffff14;padding:2px 6px;color:var(--mint);word-break:break-all}
+.api-steps{list-style:none;counter-reset:s;padding:0;margin:18px 0 0;display:grid;gap:9px}
+.api-steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.api-steps li:before{content:counter(s,decimal-leading-zero);font:normal 15px var(--serif);color:var(--gold)}
+.wiki-chars{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 18px}
+.wiki-char{border:1px solid #c9b8ff33;background:#100f26;color:#eee8ff;padding:9px 12px;font:normal 15px var(--serif);display:inline-flex;gap:8px;align-items:center;transition:all .2s}
+.wiki-char span{color:var(--c,var(--gold))}
+.wiki-char:hover,.wiki-char:focus-visible,.wiki-char[aria-pressed="true"]{border-color:var(--gold);background:#211c43;color:var(--gold)}
+.wiki-search{display:flex;gap:8px;margin-bottom:18px}
+.wiki-search input{flex:1;background:transparent;border:0;border-bottom:1px solid #6a628a;color:#fff;padding:10px 2px;font-size:13px;min-width:0}
+.wiki-search input::placeholder{color:#7d7699}
+.wiki-search button{background:var(--gold);border:0;color:#17152c;padding:0 16px;font-size:9px;letter-spacing:.15em;text-transform:uppercase;font-weight:900}
+.wiki-card{border:1px solid #f3d47b40;background:var(--paper);color:var(--ink);min-height:250px;display:grid;grid-template-columns:auto 1fr;gap:20px;padding:22px;position:relative}
+.wiki-card.is-empty,.wiki-card.is-loading,.wiki-card.is-error{display:flex;align-items:center;justify-content:center;text-align:center;color:#6b6380;font:italic 18px/1.6 var(--serif);background:#f5f0e7}
+.wiki-card.is-loading:before{content:"✳";display:inline-block;margin-right:10px;color:#af6b8c;animation:orbit 2.5s linear infinite}
+.wiki-card img{width:150px;height:150px;object-fit:cover;border-radius:50%;border:1px solid #c2b392;box-shadow:0 0 0 6px #efe6d3}
+.wiki-card .wiki-noimg{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:#171430;color:var(--gold);font:normal 50px var(--serif)}
+.wiki-card h3{font:normal 30px/1.05 var(--serif);letter-spacing:-.03em;margin:0 0 4px}
+.wiki-card .wiki-kicker{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#8a5e74;font-weight:800}
+.wiki-card p{font:normal 15px/1.75 var(--serif);color:#393448;margin:10px 0 14px}
+.wiki-card .wiki-in{font-size:11px;color:#5d5570;line-height:1.7}
+.wiki-card .wiki-in button{all:unset;cursor:pointer;color:#6e3b56;border-bottom:1px solid #af6b8c80;margin-right:8px}
+.wiki-card .wiki-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:10px;color:#7a6f80}
+.wiki-card .wiki-meta a{color:#6e3b56;border-bottom:1px solid #af6b8c80}
+.reader .wiki-card{margin-top:14px;min-height:0;grid-template-columns:auto 1fr;border-color:#c2b392}
+.reader .wiki-card img,.reader .wiki-card .wiki-noimg{width:96px;height:96px}
+.reader .wiki-card h3{font-size:22px}
+.reader .wiki-card p{font-size:14px}
+.api-log{margin-top:9px;border:1px solid #ffffff14;background:#08081a;padding:12px 14px;font:11px/1.7 ui-monospace,Menlo,Consolas,monospace;color:#9891b5;max-height:150px;overflow:auto}
+.api-log b{color:var(--mint);font-weight:normal}
+.api-log .err{color:var(--pink)}
+@media(max-width:960px){.dust-grid,.wiki-layout{grid-template-columns:1fr}.dust-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.galaxy{height:420px}}
+@media(max-width:650px){.galaxy{height:520px}.galaxy-star .lbl{font-size:10px;max-width:92px}.word-bar{grid-template-columns:82px 1fr 26px}.wiki-card{grid-template-columns:1fr;justify-items:start}.wiki-card img,.wiki-card .wiki-noimg{width:110px;height:110px}.reader .wiki-card{grid-template-columns:1fr;padding:16px}.reader .wiki-card img,.reader .wiki-card .wiki-noimg{width:80px;height:80px}.dust-stat{padding:16px}}
+
 @keyframes orbit{to{transform:rotate(360deg)}}@keyframes blink{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.18)}}@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-40%)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @media(max-width:960px){.hero-grid{grid-template-columns:1fr .9fr;gap:0}.hero h1{font-size:clamp(73px,11vw,120px)}.portal-stage{min-height:430px}.fragments{grid-template-columns:repeat(3,minmax(0,1fr))}.section-head{align-items:flex-start;flex-direction:column}.section-intro{max-width:500px}.star-map{height:550px}.map-node{width:100px}.node-name{font-size:12px}.sources-inner{grid-template-columns:1fr 1.5fr;gap:25px}}
 @media(max-width:650px){.shell{width:calc(100% - 32px)}.topbar-inner{height:67px}.word-name{font-size:12px}.word-sub{font-size:7px}.sigil{height:34px;width:34px}.menu-button{display:block}.nav{display:none;position:absolute;top:67px;left:0;right:0;background:#11102a;padding:20px 22px 25px;align-items:flex-start;flex-direction:column;border-bottom:1px solid #ffffff22}.nav.open{display:flex}.nav a{font-size:10px}.hero{min-height:auto}.hero-grid{display:flex;flex-direction:column;align-items:stretch;padding:60px 0 72px}.hero h1{font-size:clamp(75px,19vw,120px);margin-top:32px}.hero h1 .line3{font-size:.43em;margin-top:23px}.hero-copy>p{font-size:12px;max-width:360px}.hero-actions{gap:15px}.portal-stage{min-height:320px;margin-top:12px}.portal{width:min(330px,90vw)}.portal-note{font-size:12px}.orbit-label{font-size:7px}.hero-index{bottom:16px}.scroll-hint{display:none}.marquee-inner{font-size:8px;gap:18px}.section{padding:78px 0}.section h2{font-size:clamp(49px,13vw,72px)}.section-head{margin-bottom:28px}.section-intro{font-size:11px}.map-topline{padding:13px 12px;font-size:7px;letter-spacing:.1em}.map-topline span:last-child{font-size:12px}.star-map{height:auto;aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:14px 9px}.map-orbit,.map-threads,.map-core{display:none}.map-node{position:relative;left:auto;top:auto;transform:none;width:100%;min-height:118px;height:auto;padding:9px 2px;background:#16142e;box-shadow:inset 0 0 0 1px #ffffff0a}.map-node:before{width:36px;height:36px;top:32%}.map-node:after{top:32%}.map-node:hover,.map-node:focus-visible{transform:translateY(-3px)}.map-node:hover:before,.map-node:focus-visible:before{width:48px;height:48px}.node-symbol{font-size:26px;margin-top:5px}.node-name{font-size:11px;min-height:27px;display:flex;align-items:center;justify-content:center}.node-index{font-size:6px}.map-bottom{padding:12px 10px;font-size:7px;letter-spacing:.07em}.map-stamp{font-size:11px}.discovery{padding-top:65px}.search-panel{padding:17px;gap:12px}.search-box{min-width:100%;max-width:none}.search-label{font-size:8px}.filters{gap:5px;margin:16px 0 23px}.filter{font-size:7px;padding:9px}.fragments{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fragment{min-height:165px;padding:15px}.fragment h3{font-size:22px;margin:22px 0 10px}.fragment-type{font-size:7px}.fragment-bottom{font-size:7px}.fragment-open{font-size:7px}.draw-section{padding:18px 0 75px}.draw-card{grid-template-columns:1fr;gap:24px;padding:25px}.draw-copy h2{font-size:51px}.draw-copy p{font-size:11px}.draw-button{width:112px;height:112px;justify-self:end;margin-top:-3px}.draw-button .draw-star{font-size:27px}.draw-card:after{font-size:120px;right:9%;top:auto;bottom:6%}.sources{padding:61px 0}.sources-inner{grid-template-columns:1fr;gap:25px}.sources h2{font-size:39px}.source-list{columns:1}.ai-note{grid-column:1}.footer-inner{align-items:flex-start;flex-direction:column;gap:12px}.reader{height:94svh;grid-template-columns:40px 1fr}.reader-aside{padding:16px 5px}.reader-aside:after{inset:6px}.aside-sigil{font-size:23px}.aside-word{font-size:6px;letter-spacing:.15em}.aside-num{font-size:21px}.reader-top{padding:13px 15px}.reader-top small{font-size:7px}.reader-scroll{padding:28px 19px}.reader-title{font-size:45px}.reader-text{font-size:16px;line-height:1.9}.reader-bottom{padding:10px;flex-wrap:wrap}.reader-controls button,.reader-nav button{padding:8px 9px;font-size:9px}.reader-nav{margin-left:auto}}
@@ -73,7 +179,7 @@
 </style>
 </head>
 <body>
-<header class="topbar"><div class="shell topbar-inner"><a href="#baslangic" class="wordmark" aria-label="Masalname başlangıca dön"><span class="sigil">✳</span><span><span class="word-name">MASALNAME</span><span class="word-sub">KAYBOLAN HİKÂYELER ATLASI</span></span></a><button class="menu-button" id="menuButton" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="nav" id="mainNav"><a href="#harita">Yıldız haritası</a><a href="#kesif">Masal parçaları</a><a href="#kaynaklar">Kaynaklar</a><a href="#harita" class="nav-cta">Bir kapı bul ↗</a></nav></div></header>
+<header class="topbar"><div class="shell topbar-inner"><a href="#baslangic" class="wordmark" aria-label="Masalname başlangıca dön"><span class="sigil">✳</span><span><span class="word-name">MASALNAME</span><span class="word-sub">KAYBOLAN HİKÂYELER ATLASI</span></span></a><button class="menu-button" id="menuButton" aria-label="Menüyü aç" aria-expanded="false">☰</button><nav class="nav" id="mainNav"><a href="#harita">Yıldız haritası</a><a href="#kesif">Masal parçaları</a><a href="#yildiz-tozu">Yıldız tozu</a><a href="#ansiklopedi">Ansiklopedi</a><a href="#kaynaklar">Kaynaklar</a><a href="#harita" class="nav-cta">Bir kapı bul ↗</a></nav></div></header>
 <main>
 <section class="hero" id="baslangic"><div class="shell hero-grid"><div class="hero-copy"><span class="micro-label"><i></i> Bir varmış · bir yokmuş · sonsuzmuş</span><h1>Kaybolan<span class="line2">hikâyeler</span><span class="line3">için bir atlas.</span></h1><p>Her yıldız, başka bir dünyanın kapısı. Kimi aklını sınar, kimi kalbini; kimi de hiç bilmediğin bir yolu gösterir. Haritaya yaklaş. Sana anlatılmayı bekleyen bir masal var.</p><div class="hero-actions"><a class="portal-btn" href="#harita" id="beginJourney">Haritayı uyandır <span class="arrow">↗</span></a><a href="#kesif" class="text-link">Masal izlerini takip et</a></div><div class="hero-index">NO. 001 — ANADOLU'NUN SÖZLÜ HAFIZASI</div></div><div class="portal-stage" aria-label="Ay ışığıyla çevrili büyülü masal portalı"><div class="portal"><div class="portal-ring"></div><div class="portal-ring r2"></div><div class="portal-ring r3"></div><div class="portal-core"></div><div class="portal-glyph">✳</div><span class="portal-note">bir kapı aralık</span><span class="portal-note bottom">gece anlatır</span><span class="orbit-label l1">uyku / 01</span><span class="orbit-label l2">düş yolu</span><span class="orbit-label l3">bir iz bırak</span><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✦</span><span class="spark s4">✧</span></div></div></div><a class="scroll-hint" href="#harita">Aşağıya in · keşfet</a></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-inner"><span>Bir masal seç</span><span class="star">✳</span><span>Bir iz bırak</span><span class="star">✳</span><span>Haritayı kaybet</span><span class="star">✳</span><span>Başka bir dünyaya geç</span><span class="star">✳</span><span>Bir masal seç</span><span class="star">✳</span><span>Bir iz bırak</span><span class="star">✳</span><span>Haritayı kaybet</span><span class="star">✳</span><span>Başka bir dünyaya geç</span></div></div>
@@ -97,10 +203,38 @@
 </div></section>
 <section class="section discovery" id="kesif"><div class="shell"><div class="section-head"><div><div class="section-label">02 / İz sürme defteri</div><h2>İçinde bir şey<br><em>kımıldadı mı?</em></h2></div><p class="section-intro">Bazen bir masalın başlığını hatırlarsın; bazen yalnızca nasıl hissetmek istediğini. Aramayı bir ipucu gibi kullan.</p></div><div class="search-panel"><span class="search-label">Bir ipucu bırak</span><label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" autocomplete="off" placeholder="Bir kelime, karakter ya da his..." aria-label="Masallarda ara"></label><span class="eyebrow" style="color:#827b9e">GÖRÜNMEYENİ ARA</span></div><div class="filters" id="filters" aria-label="Masal türü filtreleri"></div><div class="result-line"><span id="resultCount" aria-live="polite">12 MASAL / 12 KAPI</span><strong>Birini seç, içeri gir ↗</strong></div><div class="fragments" id="storyGrid"></div><div class="empty" id="emptyMessage">Bu yıldız henüz görünmedi. Başka bir kelimeyle dene.</div></div></section>
 <section class="draw-section"><div class="shell"><div class="draw-card"><div class="draw-copy"><div class="section-label" style="color:var(--pink)">03 / Küçük bir kehanet</div><h2>Masalını sen seçme.<br><em>O seni bulsun.</em></h2><p>Gözlerini kapatmana gerek yok. Harita senin için bir kapı açsın. Karşına hangi hikâye çıkarsa, belki de tam bugün duyman gereken odur.</p><div class="daily-note"><span>BUGÜNÜN İŞARETİ</span><button type="button" id="dailyStoryButton">Günün masalı: <strong id="dailyStoryTitle">Bir kapı aralanıyor…</strong> ↗</button></div></div><button class="draw-button" id="randomStory"><span class="draw-star">✧</span><span>Bana bir kapı aç</span></button></div></div></section>
-<section class="sources" id="kaynaklar"><div class="shell sources-inner"><div><div class="section-label">04 / Dünyanın kenarında</div><h2>Her hikâyenin<br>bir <em>izi</em> var.</h2><p class="source-note">MASALNAME, sözlü anlatı geleneğinden gelen masalları yeniden okumaya davet eden bir öğrenci projesidir. Kaynak bilgileri erişilen Türk Masal Külliyatı I PDF dosyalarına göre listelenmiştir.</p></div><div><ol id="sourceList" class="source-list"></ol></div><p class="ai-note">YAPAY ZEKÂ NOTU — Tasarım ve kod geliştirme aşamalarında yapay zekâ desteğinden yararlanılmıştır. Masal metinleri bu sayfa için kendi cümleleriyle yeniden anlatılmış sürümlerdir; kaynakların yerini alan akademik edisyonlar değildir.</p></div></section>
+<section class="section dust-section" id="yildiz-tozu"><div class="shell">
+  <div class="section-head"><div><div class="section-label">04 / Yıldız tozu · metin analizi</div><h2>Masalların da<br>bir <em>dili</em> var.</h2></div><p class="section-intro">On iki masalı Python ile tek tek saydık, süzdük ve karşılaştırdık. Hangi sözcük en çok parlıyor, hangi masallar aynı gökyüzünü paylaşıyor? Buradaki her sayı Google Colab'daki analiz defterinden geliyor.</p></div>
+  <div class="dust-stats" id="dustStats"></div>
+  <div class="dust-grid">
+    <div class="dust-panel"><div class="section-label">En parlak sözcükler</div><h3>Masallarda en çok <em>ne</em> geçiyor?</h3><p class="dust-note">Durak sözcükler (ve, bir, ile…) çıkarıldı, <i>tilki / tilkinin / tilkiye</i> gibi biçimler tek kökte birleştirildi. Bir sözcüğe dokun, o sözcüğün geçtiği masalları arşivde bul.</p><ol class="word-bars" id="wordBars"></ol></div>
+    <div class="dust-panel"><figure class="cloud-figure"><img src="assets/analiz/kelime-bulutu.png" alt="On iki masalın kelime bulutu: en büyük sözcükler tilki, yavru, küçük, düşünmüş, aslan ve adam." loading="lazy" width="800" height="800"><figcaption>Bütün masalların kelime bulutu · portal biçiminde</figcaption></figure></div>
+  </div>
+  <div class="dust-panel galaxy-panel"><div class="galaxy-head"><div><div class="section-label">Masal galaksisi</div><h3>Birbirine <em>yakın</em> duran yıldızlar.</h3><p class="dust-note">Her masal, sözcüklerine göre bir konuma yerleşti (TF-IDF + PCA). Yakın duran masallar benzer sözcükler paylaşır. Işıklı ipler her masalı ona en çok benzeyen masala bağlar. Yıldızın büyüklüğü masalın uzunluğunu gösterir.</p></div><ul class="galaxy-legend" id="galaxyLegend"></ul></div>
+    <div class="galaxy" id="galaxy" aria-label="Masal galaksisi: benzer masallar birbirine yakın"><svg id="galaxyLines" aria-hidden="true"></svg><div class="galaxy-tip" id="galaxyTip" role="status"></div></div>
+    <div class="galaxy-foot"><span id="galaxyPairs"></span><a class="text-link" href="assets/analiz/masal-galaksisi.html" target="_blank" rel="noopener">Etkileşimli Plotly grafiğini aç ↗</a></div>
+  </div>
+  <div class="dust-panel theme-panel"><div class="section-label">Tema pusulası</div><h3>Hangi masal hangi <em>duyguyu</em> taşıyor?</h3><p class="dust-note">Beş temaya ait sözcüklerin her masalda 100 kelimede kaç kez geçtiği. Renk koyulaştıkça tema güçlenir, ✦ işareti masalın baskın temasıdır. Masal adına dokunarak okumaya geç.</p><table class="theme-table" id="themeTable"></table></div>
+  <div class="dust-links"><a class="portal-btn" href="https://colab.research.google.com/github/nidatecirli/masalname/blob/main/final/masal_analizi.ipynb" target="_blank" rel="noopener">Analiz defterini Colab'da aç <span class="arrow">↗</span></a><a class="text-link" href="https://github.com/nidatecirli/masalname/tree/main/assets/analiz" target="_blank" rel="noopener">Bütün grafikler</a></div>
+</div></section>
+<section class="section wiki-section" id="ansiklopedi"><div class="shell">
+  <div class="section-head"><div><div class="section-label">05 / Gökyüzü kütüphanesi · API</div><h2>Masalın kahramanını<br><em>yakından</em> tanı.</h2></div><p class="section-intro">Tilki gerçekte nasıl yaşar? Padişah kimdir, deniz kızı hangi efsanelerden gelir? Bir karaktere dokun; bilgi, Vikipedi'nin açık arayüzünden o anda getirilsin.</p></div>
+  <div class="wiki-layout">
+    <div class="dust-panel api-explain"><div class="section-label">Nasıl çalışıyor?</div>
+      <p>Bu bölüm <strong>Vikipedi (MediaWiki) API</strong>'sini kullanır. Ücretsiz, anahtar gerektirmeyen ve Türkçe içerik sunan bu arayüz, sitenin amacına uygun olduğu için seçildi: masal okuyan kişi, hikâyedeki hayvanı ya da kişiyi gerçek dünyada da tanıyabilir.</p>
+      <ol class="api-steps"><li><span>Karaktere dokunduğunda JavaScript <code>fetch()</code> ile şu adrese istek gönderir: <code>tr.wikipedia.org/w/api.php?action=query&amp;prop=extracts|pageimages&amp;titles=Tilki</code></span></li><li><span>API, sayfanın ilk paragrafını ve küçük görselini <strong>JSON</strong> olarak döndürür.</span></li><li><span>Gelen veri işlenir: özet üç cümleye kısaltılır, görsel portal biçiminde gösterilir, karakterin geçtiği masallar sitenin kendi verisinden eklenir.</span></li><li><span>Sonuç bellekte saklanır; aynı karakter tekrar açıldığında yeni istek gönderilmez. İnternet yoksa masallar çalışmaya devam eder, yalnızca bu kart bir uyarı gösterir.</span></li></ol>
+      <div class="api-log" id="apiLog" aria-live="polite"><b>API günlüğü</b> · henüz istek gönderilmedi</div>
+    </div>
+    <div class="dust-panel"><div class="section-label">Masal karakterleri</div><div class="wiki-chars" id="wikiChars"></div>
+      <form class="wiki-search" id="wikiSearch"><input id="wikiQuery" type="search" placeholder="Masalda geçen başka bir sözcük: değirmen, şelale, tellal…" aria-label="Vikipedi'de ara"><button type="submit">Ara</button></form>
+      <div class="wiki-card is-empty" id="wikiCard">Bir karakter seç; ansiklopedi sayfası burada açılsın.</div>
+    </div>
+  </div>
+</div></section>
+<section class="sources" id="kaynaklar"><div class="shell sources-inner"><div><div class="section-label">06 / Dünyanın kenarında</div><h2>Her hikâyenin<br>bir <em>izi</em> var.</h2><p class="source-note">MASALNAME, sözlü anlatı geleneğinden gelen masalları yeniden okumaya davet eden bir öğrenci projesidir. Kaynak bilgileri erişilen Türk Masal Külliyatı I PDF dosyalarına göre listelenmiştir.</p></div><div><ol id="sourceList" class="source-list"></ol></div><p class="ai-note">YAPAY ZEKÂ NOTU — Tasarım ve kod geliştirme aşamalarında yapay zekâ desteğinden yararlanılmıştır. Masal metinleri bu sayfa için kendi cümleleriyle yeniden anlatılmış sürümlerdir; kaynakların yerini alan akademik edisyonlar değildir. Ansiklopedi kartlarındaki özetler ve görseller Vikipedi'den anlık çekilir (CC BY-SA 4.0); metin analizi Google Colab'da Python ile yapılmıştır.</p></div></section>
 </main>
 <footer class="footer"><div class="shell footer-inner"><span class="footer-brand">MASALNAME ✳</span><span class="footer-note">ANADOLU'NUN SÖZLÜ HAFIZASINA BİR DİJİTAL YOLCULUK<br>12 MASAL · SONSUZ YOLLAR</span><a class="to-top" href="#baslangic">Yıldızlara dön ↑</a></div></footer>
-<div class="modal" id="storyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="reader"><aside class="reader-aside"><span class="aside-sigil">✳</span><span class="aside-word">Masalname · bir varmış bir yokmuş</span><span class="aside-num" id="asideNumber">01</span></aside><div class="reader-main"><div class="reader-top"><small id="modalKicker">MASALNAME / OKUMA PORTALI</small><div class="reader-top-actions"><button id="readerFavorite" class="reader-favorite" type="button" aria-pressed="false">☆ Favorilere ekle</button><button id="closeModal" aria-label="Masalı kapat">×</button></div></div><div class="reader-progress"><span id="readingProgress"></span></div><div class="reader-scroll" id="modalScroll"><div class="reader-eyebrow">Perdenin ardında</div><h2 class="reader-title" id="modalTitle"></h2><div class="reader-text" id="modalText"></div></div><div class="reader-bottom"><div class="reader-controls"><button id="fontDown" aria-label="Yazıyı küçült">A−</button><button id="fontUp" aria-label="Yazıyı büyüt">A+</button><button id="markRead" type="button" aria-pressed="false">Pasaporta işle ✓</button></div><div class="reader-nav"><button id="previousStory">← Önceki</button><button id="nextStory" class="next">Sonraki kapı ↗</button></div></div></div></div></div>
+<div class="modal" id="storyModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="reader"><aside class="reader-aside"><span class="aside-sigil">✳</span><span class="aside-word">Masalname · bir varmış bir yokmuş</span><span class="aside-num" id="asideNumber">01</span></aside><div class="reader-main"><div class="reader-top"><small id="modalKicker">MASALNAME / OKUMA PORTALI</small><div class="reader-top-actions"><button id="readerFavorite" class="reader-favorite" type="button" aria-pressed="false">☆ Favorilere ekle</button><button id="closeModal" aria-label="Masalı kapat">×</button></div></div><div class="reader-progress"><span id="readingProgress"></span></div><div class="reader-scroll" id="modalScroll"><div class="reader-eyebrow">Perdenin ardında</div><h2 class="reader-title" id="modalTitle"></h2><div class="reader-text" id="modalText"></div><div class="reader-dust" id="readerDust"></div></div><div class="reader-bottom"><div class="reader-controls"><button id="fontDown" aria-label="Yazıyı küçült">A−</button><button id="fontUp" aria-label="Yazıyı büyüt">A+</button><button id="markRead" type="button" aria-pressed="false">Pasaporta işle ✓</button></div><div class="reader-nav"><button id="previousStory">← Önceki</button><button id="nextStory" class="next">Sonraki kapı ↗</button></div></div></div></div></div>
 <script>
 const stories = [
 {id:"yalanci",title:"Yalancı ile Padişah",type:"Zekâ",symbol:"♜",bg:"#d5c5a4",ink:"#334737",desc:"Söz oyunlarıyla kendini kurtaran bir gencin hikâyesi.",minutes:4,text:["Bir zamanlar eğlenceyi çok seven bir padişah yaşarmış. Özellikle yalancıların anlattıklarına gülmekten hoşlanırmış. Bir gün ülkesine haber salmış: Kim daha önce duyulmamış üç yalan anlatırsa ona istediği ödülü verecekmiş. Ama anlattığı yalan daha önce duyulmuşsa cezalandırılacakmış.","Haberi duyan birçok kişi saraya gelmiş. İçlerinden genç bir adam, babasının yumurtaları değirmene koyduğunu; değirmen döndükçe bir yandan horozların, diğer yandan tavukların çıktığını söylemiş. Ardından yünleri değirmene koyduklarında halı ve kilim elde ettiklerini anlatmış. Padişahın danışmanları bu sözleri daha önce duymadıklarını söylemişler.","Genç adamın sözleri padişahı düşündürmüş. Son yalanını anlatmasını istemiş. Delikanlı, padişahın babasının bir zamanlar kendi babasından borç aldığını ve borcu ödemeden öldüğünü ileri sürmüş. Padişah bu iddiayı kabul ederse borcu geri ödemek zorunda kalacakmış; inkâr ederse genç adamın duyulmamış yalanını kabul etmiş olacaktı.","Padişahın çevresindekiler bu son sözleri de daha önce duyduklarını söylemiş. Genç adam böylece ceza almaktan kurtulmuş. Padişah ise insanları yalanlarıyla eğlendirmenin düşündüğü kadar akıllıca olmadığını anlamış. O günden sonra eğlenceyi başkalarını küçük düşürmeden aramaya karar vermiş."]},
@@ -135,7 +269,7 @@ function syncReaderRead(){const s=stories[currentIndex];const b=document.getElem
 function renderArchive(){const visible=getVisible();const ids=visible.map(function(s){return s.id;});Array.from(map.querySelectorAll(".map-node")).forEach(function(n){n.hidden=ids.indexOf(n.dataset.id)===-1;});grid.innerHTML=visible.map(function(s){const i=stories.indexOf(s);return '<article class="fragment" style="--hue:'+hues[i]+'" data-fragment="'+s.id+'"><div class="fragment-top"><span class="fragment-type">'+s.type+'</span><span class="fragment-number">NO. '+String(i+1).padStart(2,"0")+'</span><button class="fragment-save '+(favorites.has(s.id)?"is-saved":"") + '" type="button" data-fav="'+s.id+'" aria-pressed="'+favorites.has(s.id)+'" aria-label="'+(favorites.has(s.id)?"Favorilerden çıkar":"Favorilere kaydet") + '" title="'+(favorites.has(s.id)?"Kaydedildi":"Favorilere kaydet") + '">' +(favorites.has(s.id)?"✦":"☆")+'</button></div><div><h3>'+s.title+'</h3><div class="fragment-bottom"><span>◷ '+s.minutes+' dk</span><button class="fragment-open" type="button" data-id="'+s.id+'">İçine gir ↗</button></div></div></article>';}).join("");document.getElementById("resultCount").textContent=visible.length+' MASAL / '+visible.length+' AÇIK KAPI';document.getElementById("emptyMessage").style.display=visible.length?'none':'block';updatePassport();}
 function buildMap(){map.querySelectorAll(".map-node").forEach(function(n){n.remove();});stories.forEach(function(s,i){const b=document.createElement("button");b.type="button";b.className="map-node";b.dataset.id=s.id;b.style.setProperty("--x",coordinates[i][0]+"%");b.style.setProperty("--y",coordinates[i][1]+"%");b.style.setProperty("--hue",hues[i]);b.setAttribute("aria-label",s.title+" masalını oku");b.innerHTML='<span class="node-symbol" aria-hidden="true">'+s.symbol+'</span><span class="node-name">'+s.title+'</span><span class="node-index">'+String(i+1).padStart(2,"0")+' / '+s.type+'</span>'+(favorites.has(s.id)?'<span class="node-favorite" aria-hidden="true">✦</span>':"");map.appendChild(b);});}
 function openStory(id){const idx=stories.findIndex(function(s){return s.id===id;});if(idx<0)return;currentIndex=idx;lastFocus=document.activeElement;showStory();modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("closeModal").focus();}
-function showStory(){const s=stories[currentIndex];document.getElementById("modalKicker").textContent="MASALNAME / "+s.type.toLocaleUpperCase("tr")+" / "+s.minutes+" DK";document.getElementById("modalTitle").textContent=s.title;document.getElementById("asideNumber").textContent=String(currentIndex+1).padStart(2,"0");modalText.replaceChildren();s.text.forEach(function(t){const p=document.createElement("p");p.textContent=t;modalText.appendChild(p);});modalText.style.fontSize=fontSize+"px";document.getElementById("previousStory").disabled=currentIndex===0;document.getElementById("nextStory").textContent=currentIndex===stories.length-1?"Başa dön ↺":"Sonraki kapı ↗";modalScroll.scrollTop=0;updateProgress();syncReaderFavorite();syncReaderRead();}
+function showStory(){const s=stories[currentIndex];document.getElementById("modalKicker").textContent="MASALNAME / "+s.type.toLocaleUpperCase("tr")+" / "+s.minutes+" DK";document.getElementById("modalTitle").textContent=s.title;document.getElementById("asideNumber").textContent=String(currentIndex+1).padStart(2,"0");modalText.replaceChildren();s.text.forEach(function(t){const p=document.createElement("p");p.textContent=t;modalText.appendChild(p);});modalText.style.fontSize=fontSize+"px";document.getElementById("previousStory").disabled=currentIndex===0;document.getElementById("nextStory").textContent=currentIndex===stories.length-1?"Başa dön ↺":"Sonraki kapı ↗";renderReaderDust();modalScroll.scrollTop=0;updateProgress();syncReaderFavorite();syncReaderRead();}
 function closeStory(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";if(lastFocus&&typeof lastFocus.focus==="function")lastFocus.focus();}
 function updateProgress(){const max=modalScroll.scrollHeight-modalScroll.clientHeight;document.getElementById("readingProgress").style.width=(max>0?modalScroll.scrollTop/max*100:100)+"%";}
 function nextStory(step){currentIndex=(currentIndex+step+stories.length)%stories.length;showStory();}
@@ -162,5 +296,136 @@ document.addEventListener("keydown",function(e){if(!modal.classList.contains("op
 menuButton.addEventListener("click",function(){const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));});
 nav.addEventListener("click",function(e){if(e.target.closest("a")){nav.classList.remove("open");menuButton.setAttribute("aria-expanded","false");}});
 document.getElementById("sourceList").innerHTML=stories.map(function(s,i){return "<li>"+s.title+" — "+sources[i]+"</li>";}).join("");
-buildMap();drawFilters();renderArchive();
+
+/* ===== FINAL: metin analizi sonuçları (Google Colab'daki masal_analizi.ipynb dosyasının çıktısı) ===== */
+const analysis = {"ozet":{"masal":12,"kelime":1755,"cumle":169,"benzersiz":959,"ort_cumle":10.4},"en_sik":[["tilki",17],["yavru",15],["düşünmüş",12],["küçük",12],["aslan",12],["adam",10],["padişah",9],["anlamış",9],["yardım",9],["genç",8],["köylü",8],["kaplumbağa",8]],"temalar":["Akıl","İyilik","Korku","Hırs","Aile"],"masallar":{"yalanci":{"kelime":157,"cumle":16,"cesitlilik":0.758,"anahtar":["yalan","padişah","duyulmamış","anlattıklarına","eğlenceyi","değirmene"],"yakin":"mercimek","yakin_puan":0.102,"tema":[2.55,0.0,1.27,2.55,1.91],"galaksi":[37.6,0.0]},"ayi-enik":{"kelime":150,"cumle":15,"cesitlilik":0.8,"anahtar":["ayı","baykuşun","yavru","sahibine","uzaklaşıp","sözleri"],"yakin":"akli-kit","yakin_puan":0.109,"tema":[3.33,0.0,3.33,0.0,4.67],"galaksi":[61.2,23.7]},"balikci":{"kelime":155,"cumle":13,"cesitlilik":0.774,"anahtar":["balıkçı","deniz","kızı","yemek","evine","ailesi"],"yakin":"kunduraci","yakin_puan":0.119,"tema":[1.29,1.29,0.65,4.52,7.74],"galaksi":[9.6,87.8]},"kurt-kus-sincap":{"kelime":134,"cumle":14,"cesitlilik":0.754,"anahtar":["kuş","anne","sincap","kurt","yavru","yuvasına"],"yakin":"akli-kit","yakin_puan":0.098,"tema":[0.75,2.99,0.75,0.0,8.96],"galaksi":[62.6,43.0]},"uc-saka":{"kelime":163,"cumle":15,"cesitlilik":0.804,"anahtar":["köylü","mustafa","keçisini","çıngırağı","kuyuya","şaka"],"yakin":"inatci-keci","yakin_puan":0.095,"tema":[3.07,0.0,0.61,1.84,0.0],"galaksi":[49.2,72.2]},"ormanci":{"kelime":132,"cumle":14,"cesitlilik":0.765,"anahtar":["ormancı","aslan","bağlanmasını","gücüne","kedinin","araçların"],"yakin":"inatci-keci","yakin_puan":0.113,"tema":[1.52,0.0,2.27,0.76,0.0],"galaksi":[89.2,58.8]},"kaplumbaga":{"kelime":121,"cumle":13,"cesitlilik":0.802,"anahtar":["kaplumbağa","tilki","ekinleri","hakkını","hızlı","kabuğuna"],"yakin":"inatci-keci","yakin_puan":0.156,"tema":[2.48,1.65,0.0,0.83,0.83],"galaksi":[86.9,100.0]},"kunduraci":{"kelime":132,"cumle":13,"cesitlilik":0.773,"anahtar":["ayakkabı","kunduracı","tezgâha","karısı","deriler","dükkâna"],"yakin":"balikci","yakin_puan":0.119,"tema":[0.0,5.3,0.0,3.03,2.27],"galaksi":[3.8,89.2]},"inatci-keci":{"kelime":154,"cumle":15,"cesitlilik":0.805,"anahtar":["keçi","tilki","aslan","şelaleye","yolu","tehlikeyi"],"yakin":"kaplumbaga","yakin_puan":0.156,"tema":[2.6,0.0,2.6,0.65,0.0],"galaksi":[100.0,88.2]},"akli-kit":{"kelime":150,"cumle":15,"cesitlilik":0.733,"anahtar":["bahçe","adam","bilge","sahibine","kurt","ağaçlarla"],"yakin":"ayi-enik","yakin_puan":0.109,"tema":[1.33,0.0,1.33,4.0,0.0],"galaksi":[79.4,18.6]},"tokmagim":{"kelime":155,"cumle":13,"cesitlilik":0.806,"anahtar":["yılan","hükümdarı","genç","yavru","sorunca","kurtarmak"],"yakin":"mercimek","yakin_puan":0.149,"tema":[0.65,3.87,0.0,5.16,9.03],"galaksi":[0.0,59.6]},"mercimek":{"kelime":152,"cumle":13,"cesitlilik":0.783,"anahtar":["çocuk","kartal","mercimek","gelmesinden","ailesi","padişah"],"yakin":"tokmagim","yakin_puan":0.149,"tema":[2.63,1.32,0.66,4.61,11.84],"galaksi":[8.9,41.8]}},"en_benzer":[["Kaplumbağa ile Tilki","İnatçı Keçi",0.156],["Vur Tokmağım Vur","Hazinenin Kapısını Açan Mercimek Çocuk",0.149],["Balıkçı ile Deniz Kızı","Yoksul Kunduracı",0.119]]};
+const typeColors={"Zekâ":"#f3d47b","Dönüşüm":"#f18ab2","Dayanışma":"#a2e9dd","İyilik":"#c9b8ff","Fırsat":"#f0965a","Macera":"#6fb7ff"};
+function storyById(id){return stories.find(function(s){return s.id===id;});}
+function fmt(n){return Number(n).toLocaleString("tr-TR");}
+
+function renderDust(){
+  const o=analysis.ozet;
+  document.getElementById("dustStats").innerHTML=[[o.masal,"masal"],[fmt(o.kelime),"kelime"],[fmt(o.benzersiz),"farklı sözcük"],[String(o.ort_cumle).replace(".",","),"kelimelik ortalama cümle"]].map(function(x){return '<div class="dust-stat"><strong>'+x[0]+'</strong><span>'+x[1]+'</span></div>';}).join("");
+  const max=analysis.en_sik[0][1];
+  document.getElementById("wordBars").innerHTML=analysis.en_sik.map(function(w){return '<li class="word-bar"><button type="button" data-word="'+w[0]+'" title="'+w[0]+' sözcüğünü arşivde ara">'+w[0]+'</button><span class="word-track"><span class="word-fill" style="--w:'+(w[1]/max*100)+'%"></span></span><b>'+w[1]+'</b></li>';}).join("");
+  renderGalaxy();renderThemeTable();
+}
+function searchArchive(word){closeStoryIfOpen();search.value=word.slice(0,5);activeFilter="Tümü";drawFilters();renderArchive();document.getElementById("kesif").scrollIntoView({behavior:"smooth"});}
+function closeStoryIfOpen(){if(modal.classList.contains("open"))closeStory();}
+
+function renderGalaxy(){
+  const box=document.getElementById("galaxy");box.querySelectorAll(".galaxy-star").forEach(function(n){n.remove();});
+  const pos={};
+  stories.forEach(function(s){const a=analysis.masallar[s.id];pos[s.id]=[8+a.galaksi[0]*0.84,10+(100-a.galaksi[1])*0.78];});
+  const drawn={};let lines="";
+  stories.forEach(function(s){const a=analysis.masallar[s.id];const key=[s.id,a.yakin].sort().join("|");if(drawn[key])return;drawn[key]=1;const p=pos[s.id],q=pos[a.yakin];lines+='<line x1="'+p[0]+'%" y1="'+p[1]+'%" x2="'+q[0]+'%" y2="'+q[1]+'%" stroke="#f3d47b" stroke-opacity="'+(0.18+a.yakin_puan*3)+'" stroke-width="1.2" stroke-dasharray="3 6"/>';});
+  document.getElementById("galaxyLines").innerHTML=lines;
+  stories.forEach(function(s){const a=analysis.masallar[s.id];const b=document.createElement("button");b.type="button";b.className="galaxy-star";b.dataset.id=s.id;b.style.setProperty("--x",pos[s.id][0]+"%");b.style.setProperty("--y",pos[s.id][1]+"%");b.style.setProperty("--c",typeColors[s.type]);b.style.setProperty("--s",(10+(a.kelime-115)/4)+"px");b.setAttribute("aria-label",s.title+", "+s.type+", "+a.kelime+" kelime. Anahtar sözcükler: "+a.anahtar.slice(0,4).join(", ")+". Okumak için seç.");b.innerHTML='<span class="dot"></span><span class="lbl">'+s.title+'</span>';const clash=stories.slice(0,stories.indexOf(s)).some(function(o){return Math.abs(pos[o.id][0]-pos[s.id][0])<12&&Math.abs(pos[o.id][1]-pos[s.id][1])<8;});if(clash)b.classList.add("lbl-up");box.appendChild(b);});
+  document.getElementById("galaxyLegend").innerHTML=Object.keys(typeColors).map(function(t){return '<li style="--c:'+typeColors[t]+'"><i></i>'+t+'</li>';}).join("");
+  document.getElementById("galaxyPairs").textContent="En benzer çift: "+analysis.en_benzer[0][0]+" ↔ "+analysis.en_benzer[0][1]+" (benzerlik "+String(analysis.en_benzer[0][2].toFixed(2)).replace(".",",")+")";
+}
+(function(){const box=document.getElementById("galaxy"),tip=document.getElementById("galaxyTip");
+  function show(e){const b=e.target.closest(".galaxy-star");if(!b){tip.classList.remove("show");return;}const s=storyById(b.dataset.id),a=analysis.masallar[s.id];const near=storyById(a.yakin);tip.innerHTML='<strong>'+s.title+'</strong>'+s.type+' · '+a.kelime+' kelime<br>Anahtar: '+a.anahtar.slice(0,4).join(", ")+'<br>En yakın yıldız: '+near.title;const r=box.getBoundingClientRect(),br=b.getBoundingClientRect();let x=br.left-r.left+br.width/2+14,y=br.top-r.top+br.height/2;if(x>r.width-260)x=br.left-r.left-260;tip.style.left=Math.max(8,x)+"px";tip.style.top=Math.min(r.height-120,Math.max(8,y-30))+"px";tip.classList.add("show");}
+  box.addEventListener("mouseover",show);box.addEventListener("focusin",show);box.addEventListener("mouseleave",function(){tip.classList.remove("show");});box.addEventListener("focusout",function(){tip.classList.remove("show");});
+  box.addEventListener("click",function(e){const b=e.target.closest(".galaxy-star");if(b)openStory(b.dataset.id);});})();
+
+function renderThemeTable(){
+  const th=analysis.temalar;let max=0;stories.forEach(function(s){analysis.masallar[s.id].tema.forEach(function(v){if(v>max)max=v;});});
+  let rows='<thead><tr><th>Masal</th>'+th.map(function(t){return '<th scope="col">'+t+'</th>';}).join("")+'</tr></thead><tbody>';
+  stories.forEach(function(s){const v=analysis.masallar[s.id].tema;const top=v.indexOf(Math.max.apply(null,v));rows+='<tr><td><button type="button" data-id="'+s.id+'">'+s.title+'</button></td>'+v.map(function(x,i){return '<td class="'+(i===top&&x>0?"max":"")+'" style="--a:'+(0.06+x/max*0.72).toFixed(2)+'" title="'+s.title+' · '+th[i]+': 100 kelimede '+x+'">'+String(x.toFixed(1)).replace(".",",")+'</td>';}).join("")+'</tr>';});
+  document.getElementById("themeTable").innerHTML=rows+'</tbody>';
+}
+document.getElementById("wordBars").addEventListener("click",function(e){const b=e.target.closest("[data-word]");if(b)searchArchive(b.dataset.word);});
+document.getElementById("themeTable").addEventListener("click",function(e){const b=e.target.closest("[data-id]");if(b)openStory(b.dataset.id);});
+
+/* ===== FINAL: Vikipedi (MediaWiki) API entegrasyonu ===== */
+const characters={
+  "padisah":{ad:"Padişah",sembol:"♜",basliklar:["Padişah","Sultan"]},
+  "ayi":{ad:"Ayı",sembol:"♧",basliklar:["Ayı","Ayıgiller"]},
+  "kopek":{ad:"Köpek",sembol:"✦",basliklar:["Köpek","Evcil köpek"]},
+  "baykus":{ad:"Baykuş",sembol:"◉",basliklar:["Baykuş","Baykuşlar"]},
+  "balikci":{ad:"Balıkçı",sembol:"≈",basliklar:["Balıkçı","Balıkçılık"]},
+  "denizkizi":{ad:"Deniz kızı",sembol:"≈",basliklar:["Deniz kızı","Denizkızı"]},
+  "kurt":{ad:"Kurt",sembol:"✧",basliklar:["Kurt","Boz kurt"]},
+  "kus":{ad:"Kuş",sembol:"✧",basliklar:["Kuşlar","Kuş"]},
+  "sincap":{ad:"Sincap",sembol:"✦",basliklar:["Sincap","Sincapgiller"]},
+  "keci":{ad:"Keçi",sembol:"♧",basliklar:["Keçi","Evcil keçi"]},
+  "esek":{ad:"Eşek",sembol:"♧",basliklar:["Eşek","Evcil eşek"]},
+  "aslan":{ad:"Aslan",sembol:"♜",basliklar:["Aslan"]},
+  "kedi":{ad:"Kedi",sembol:"✦",basliklar:["Kedi","Evcil kedi"]},
+  "ormanci":{ad:"Ormancı",sembol:"♣",basliklar:["Ormancı","Ormancılık","Orman muhafızı"]},
+  "kaplumbaga":{ad:"Kaplumbağa",sembol:"◉",basliklar:["Kaplumbağa","Kaplumbağalar"]},
+  "tilki":{ad:"Tilki",sembol:"✳",basliklar:["Tilki","Kızıl tilki"]},
+  "kunduraci":{ad:"Kunduracı",sembol:"✦",basliklar:["Kunduracı","Ayakkabıcı","Ayakkabıcılık"]},
+  "yilan":{ad:"Yılan",sembol:"∿",basliklar:["Yılan","Yılanlar"]},
+  "kartal":{ad:"Kartal",sembol:"✧",basliklar:["Kartal","Kartallar"]},
+  "mercimek":{ad:"Mercimek",sembol:"•",basliklar:["Mercimek"]}
+};
+const storyCharacters={"yalanci":["padisah"],"ayi-enik":["ayi","kopek","baykus"],"balikci":["balikci","denizkizi"],"kurt-kus-sincap":["kurt","kus","sincap"],"uc-saka":["keci","esek"],"ormanci":["aslan","kedi","ormanci"],"kaplumbaga":["kaplumbaga","tilki"],"kunduraci":["kunduraci"],"inatci-keci":["keci","tilki","ayi","aslan"],"akli-kit":["kurt"],"tokmagim":["kedi","kopek","yilan","esek"],"mercimek":["mercimek","kartal","padisah"]};
+const WIKI_API="https://tr.wikipedia.org/w/api.php";
+const wikiCache=new Map();
+function logApi(html,isErr){const box=document.getElementById("apiLog");const line=document.createElement("div");if(isErr)line.className="err";line.innerHTML=html;box.appendChild(line);box.scrollTop=box.scrollHeight;}
+function wikiParams(extra){const p=new URLSearchParams({action:"query",format:"json",formatversion:"2",origin:"*",redirects:"1",prop:"extracts|pageimages|pageprops|info",exintro:"1",explaintext:"1",exsentences:"3",exlimit:"20",piprop:"thumbnail",pithumbsize:"320",ppprop:"disambiguation",inprop:"url"});Object.keys(extra).forEach(function(k){p.set(k,extra[k]);});return p;}
+async function wikiRequest(params){
+  const url=WIKI_API+"?"+params.toString();const t0=performance.now();
+  const ctrl=new AbortController();const timer=setTimeout(function(){ctrl.abort();},8000);
+  try{const res=await fetch(url,{signal:ctrl.signal});const ms=Math.round(performance.now()-t0);logApi('<b>GET</b> '+(params.get("titles")||("ara: "+params.get("gsrsearch")))+' → '+res.status+' · '+ms+' ms',!res.ok);if(!res.ok)throw new Error("HTTP "+res.status);return await res.json();}
+  finally{clearTimeout(timer);}
+}
+function usablePage(p){return p&&!p.missing&&!p.invalid&&!(p.pageprops&&"disambiguation" in p.pageprops)&&p.extract&&p.extract.trim().length>40;}
+async function fetchWiki(titles){
+  const key=titles.join("|");if(wikiCache.has(key))return wikiCache.get(key);
+  const data=await wikiRequest(wikiParams({titles:key}));
+  const q=data.query||{};const pages=q.pages||[];
+  function resolve(t){(q.normalized||[]).forEach(function(n){if(n.from===t)t=n.to;});(q.redirects||[]).forEach(function(r){if(r.from===t)t=r.to;});return t;}
+  let page=null;
+  for(const t of titles){const real=resolve(t);const p=pages.find(function(x){return x.title===real;});if(usablePage(p)){page=p;break;}}
+  if(!page){const d2=await wikiRequest(wikiParams({generator:"search",gsrsearch:titles[0],gsrlimit:"1"}));const p2=(d2.query&&d2.query.pages)||[];if(usablePage(p2[0]))page=p2[0];}
+  const result=page?{title:page.title,extract:page.extract.trim(),image:page.thumbnail?page.thumbnail.source:"",url:page.fullurl||("https://tr.wikipedia.org/wiki/"+encodeURIComponent(page.title))}:null;
+  wikiCache.set(key,result);return result;
+}
+function storiesWith(charId){return stories.filter(function(s){return (storyCharacters[s.id]||[]).indexOf(charId)>-1;});}
+function esc(t){const d=document.createElement("div");d.textContent=t;return d.innerHTML;}
+async function showWiki(card,titles,label,charId,symbol){
+  card.className="wiki-card is-loading";card.textContent=label+" için gökyüzü kütüphanesine bakılıyor…";
+  try{
+    const w=await fetchWiki(titles);
+    if(!w){card.className="wiki-card is-error";card.textContent="“"+label+"” için Vikipedi'de uygun bir sayfa bulunamadı.";return;}
+    const inStories=charId?storiesWith(charId):[];
+    card.className="wiki-card";
+    card.innerHTML=(w.image?'<img src="'+esc(w.image)+'" alt="'+esc(w.title)+' görseli (Vikipedi)" loading="lazy">':'<div class="wiki-noimg" aria-hidden="true">'+(symbol||"✳")+'</div>')+
+      '<div><span class="wiki-kicker">Vikipedi · ansiklopedi kartı</span><h3>'+esc(w.title)+'</h3><p>'+esc(w.extract)+'</p>'+
+      (inStories.length?'<div class="wiki-in">MASALNAME\'de geçtiği masallar: '+inStories.map(function(s){return '<button type="button" data-open="'+s.id+'">'+s.title+'</button>';}).join("")+'</div>':'')+
+      '<div class="wiki-meta"><a href="'+esc(w.url)+'" target="_blank" rel="noopener">Vikipedi\'de devamını oku ↗</a><span>Kaynak: Vikipedi · CC BY-SA 4.0</span></div></div>';
+  }catch(err){
+    card.className="wiki-card is-error";
+    card.textContent="Gökyüzü şu an kapalı: ansiklopediye ulaşılamadı ("+(err.name==="AbortError"?"zaman aşımı":err.message)+"). Masallar internet olmadan da okunabilir.";
+    logApi("hata · "+esc(err.message||String(err)),true);
+  }
+}
+function renderWikiChars(){
+  const order=Object.keys(characters);
+  document.getElementById("wikiChars").innerHTML=order.map(function(id){const c=characters[id];return '<button type="button" class="wiki-char" data-char="'+id+'" aria-pressed="false"><span aria-hidden="true">'+c.sembol+'</span>'+c.ad+'</button>';}).join("");
+}
+function openCharacter(id,card){const c=characters[id];if(!c)return;showWiki(card,c.basliklar,c.ad,id,c.sembol);}
+document.getElementById("wikiChars").addEventListener("click",function(e){const b=e.target.closest("[data-char]");if(!b)return;this.querySelectorAll("[data-char]").forEach(function(x){x.setAttribute("aria-pressed",String(x===b));});document.getElementById("wikiQuery").value="";openCharacter(b.dataset.char,document.getElementById("wikiCard"));});
+document.getElementById("wikiSearch").addEventListener("submit",function(e){e.preventDefault();const q=document.getElementById("wikiQuery").value.trim();if(!q)return;document.querySelectorAll("#wikiChars [data-char]").forEach(function(x){x.setAttribute("aria-pressed","false");});const t=q.charAt(0).toLocaleUpperCase("tr")+q.slice(1);showWiki(document.getElementById("wikiCard"),[t],q,null,"✳");});
+document.getElementById("ansiklopedi").addEventListener("click",function(e){const b=e.target.closest("[data-open]");if(b)openStory(b.dataset.open);});
+
+/* ===== FINAL: okuma penceresinde yıldız tozu, yakın yıldız ve karakter kartı ===== */
+function renderReaderDust(){
+  const s=stories[currentIndex],a=analysis.masallar[s.id],box=document.getElementById("readerDust");if(!a){box.innerHTML="";return;}
+  const near=storyById(a.yakin);const chars=storyCharacters[s.id]||[];
+  box.innerHTML='<div class="dust-row"><h4>Bu masalın yıldız tozu · anahtar sözcükler</h4><div class="chip-list">'+a.anahtar.map(function(w){return '<button type="button" class="chip" data-word="'+w+'" title="Arşivde ara">'+w+'</button>';}).join("")+'</div></div>'+
+    '<div class="dust-row"><h4>Tema izi · 100 kelimede</h4><div class="mini-themes">'+analysis.temalar.map(function(t,i){return '<div class="mini-theme"><span>'+t+'</span><span><i style="--w:'+Math.min(100,a.tema[i]/12*100)+'%"></i></span><span>'+String(a.tema[i].toFixed(1)).replace(".",",")+'</span></div>';}).join("")+'</div></div>'+
+    (chars.length?'<div class="dust-row"><h4>Karakterleri tanı · Vikipedi</h4><div class="chip-list">'+chars.map(function(id){return '<button type="button" class="chip char" data-char="'+id+'" aria-pressed="false">'+characters[id].sembol+' '+characters[id].ad+'</button>';}).join("")+'</div><div class="wiki-slot" id="readerWiki"></div></div>':'')+
+    '<div class="dust-row"><h4>Yakın yıldız · en benzer masal</h4><button type="button" class="near-star" data-near="'+near.id+'">'+near.title+' ↗ <small>benzerlik '+String(a.yakin_puan.toFixed(2)).replace(".",",")+'</small></button></div>';
+}
+document.getElementById("readerDust").addEventListener("click",function(e){
+  const w=e.target.closest("[data-word]");if(w){searchArchive(w.dataset.word);return;}
+  const n=e.target.closest("[data-near]");if(n){openStory(n.dataset.near);return;}
+  const c=e.target.closest("[data-char]");if(c){this.querySelectorAll("[data-char]").forEach(function(x){x.setAttribute("aria-pressed",String(x===c));});const slot=document.getElementById("readerWiki");slot.innerHTML='<div class="wiki-card"></div>';openCharacter(c.dataset.char,slot.firstChild);}
+});
+
+buildMap();drawFilters();renderArchive();renderDust();renderWikiChars();
 </script></body></html>
