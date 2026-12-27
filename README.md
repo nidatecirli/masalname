@@ -1,6 +1,6 @@
 # MASALNAME — Kaybolan Hikâyeler Atlası
 
-MASALNAME, Türk halk anlatılarını deneysel bir yıldız haritası üzerinden keşfetmeye davet eden tek sayfalı bir web projesidir. Vize projesi olarak hazırlanan site, final projesinde **metin analizi, veri görselleştirme ve API entegrasyonu** ile genişletilmiştir.
+MASALNAME, Türk halk anlatılarını kesilip yapıştırılmış bir kolaj dünyasında keşfetmeye davet eden tek sayfalı bir web projesidir. Vize projesi olarak hazırlanan site, final projesinde **metin analizi, veri görselleştirme ve API entegrasyonu** ile genişletilmiştir.
 
 - **Canlı site:** https://nidatecirli.github.io/masalname/
 - **GitHub deposu:** https://github.com/nidatecirli/masalname
@@ -12,18 +12,39 @@ MASALNAME, Türk halk anlatılarını deneysel bir yıldız haritası üzerinden
 
 | Bileşen | Ne yapıldı | Sitede nerede? |
 |---|---|---|
-| Web sayfasının geliştirilmesi | İki yeni bölüm (04 Yıldız tozu, 05 Gökyüzü kütüphanesi), okuma penceresine "yıldız tozu" eki, menüye yeni bağlantılar | `index.html` |
+| Web sayfasının geliştirilmesi | İki yeni bölüm (Yıldız tozu, Gökyüzü kütüphanesi), okuma penceresine "yıldız tozu" eki, menüye yeni bağlantılar | `index.html` |
 | Metin analizi (Colab) | pandas, NLTK, scikit-learn ile kelime sıklığı, TF-IDF anahtar kelime, kosinüs benzerliği, tür karşılaştırması, tema sözlüğü | [`final/masal_analizi.ipynb`](final/masal_analizi.ipynb) |
 | Görselleştirme | Matplotlib, Seaborn, WordCloud ve Plotly ile 10 grafik; sitede kelime çubukları, portal biçimli kelime bulutu, masal galaksisi, tema pusulası | [`assets/analiz/`](assets/analiz/) |
 | API entegrasyonu | Vikipedi (MediaWiki) API: masal karakterlerinin ansiklopedi kartları, serbest arama, API günlüğü | "Gökyüzü kütüphanesi" bölümü ve okuma penceresi |
 
 ### 1. Siteye eklenenler ve nedenleri
 
-- **04 / Yıldız tozu:** Colab'daki analizin sonuçları sitenin gece-gökyüzü diliyle sunulur. Dört özet sayı (12 masal, 1.755 kelime, 959 farklı sözcük, 10,4 kelimelik ortalama cümle), en sık 12 sözcüğün altın çubukları (bir sözcüğe dokununca arşivde aranır), portal biçimli kelime bulutu.
-- **Masal galaksisi:** Her masal, TF-IDF + PCA ile elde edilen konumuna yerleştirilir; ışıklı ipler her masalı en benzer masalına bağlar. Kullanıcıya tür filtresinin dışında **benzerliğe göre gezinme** imkânı verir. Yıldıza dokununca masal açılır.
-- **Tema pusulası:** Akıl, İyilik, Korku, Hırs, Aile temalarının her masaldaki yoğunluğu. Vizedeki "Şu an hangi büyüye ihtiyacın var?" ruh hâli seçimini metin verisiyle destekler.
-- **Okuma penceresinde yıldız tozu:** Her masalın TF-IDF anahtar sözcükleri, tema izi, karakterlerin Vikipedi kartı ve "Yakın yıldız" (en benzer masal) önerisi. Analiz, okuma deneyiminin içine yerleşir.
-- **05 / Gökyüzü kütüphanesi:** 20 masal karakteri için Vikipedi'den canlı bilgi, serbest arama kutusu ve isteklerin durumunu gösteren API günlüğü.
+- **Yıldız tozu:** Colab'daki analizin sonuçları sitenin kolaj diliyle sunulur. Dört özet sayı (12 masal, 1.755 kelime, 959 farklı sözcük, 10,4 kelimelik ortalama cümle), en sık 12 sözcüğün yırtık kâğıt çubukları (bir sözcüğe dokununca arşivde aranır), portal biçimli kelime bulutu.
+- **Masal galaksisi:** Her masal, TF-IDF + PCA ile elde edilen konumuna yerleştirilir; kesik çizgiler her masalı en benzer masalına bağlar. Kullanıcıya tür filtresinin dışında **benzerliğe göre gezinme** imkânı verir. Bir kareye dokununca masal açılır.
+- **Tema pusulası:** Akıl, İyilik, Korku, Hırs, Aile temalarının her masaldaki yoğunluğu. Vizedeki ruh hâli seçimini metin verisiyle destekler.
+- **Okuma penceresinde yıldız tozu:** Her masalın TF-IDF anahtar sözcükleri, tema izi, karakterlerin Vikipedi kartı ve en benzer masal önerisi. Analiz, okuma deneyiminin içine yerleşir.
+- **Gökyüzü kütüphanesi:** 20 masal karakteri için Vikipedi'den canlı bilgi, serbest arama kutusu ve isteklerin durumunu gösteren API günlüğü.
+
+### Kolaj sürümü: tasarım ve etkileşim
+
+Site yırtık kâğıt, bant, polaroid, kırmızı ip ve gazeteden kesilmiş harflerle el yapımı bir kolaj gibi kuruldu. Kuklalar ve sahneler SVG olarak kodla çizilir; harici JavaScript kütüphanesi kullanılmaz.
+
+| Özellik | Ziyaretçi ne yapar? | Nasıl çalışır? (`index.html` içindeki bölüm) |
+|---|---|---|
+| Yırtılan afiş | Girişteki afişi yukarıdan tutup aşağı doğru yırtar, arkasından masal alayı çıkar | İki yarının `clip-path` çokgeni imlecin konumundan her karede yeniden hesaplanır (6/8) |
+| Masal panosu | Polaroidleri sürükler, fırlatır; kırmızı ipleri çeker, her ip kendi notasını çalar | İpler Verlet yöntemiyle hesaplanan 13 noktalı zincirlerdir; çoğu ip Colab'daki kosinüs benzerliğinden gelir, üçü panonun köşelerini birbirine bağlar (7/8) |
+| Hangisiyim? | Baş, gövde ve ayak şeritlerini kaydırıp masallarda olmayan melez bir kahraman yapar | Kuklalar üç parçaya ayrılır, hecelerden yeni bir ad ve tanıtım cümlesi üretilir (7/8) |
+| Makas masası | Bir sahneden istediği parçayı çizerek keser, sayfaya yapıştırır, söz ekler, parçalardan masal uydurur, kolajını PNG indirir | Sahne SVG'den Canvas'a çevrilir, çizilen yol kırpma maskesi olur (8/8) |
+| Kolaj kukla sahnesi | Masalı okurken kuklalar sahneyi oynar; dokununca konuşur | SVG kuklalar, 11 dekor, paragraf başına bir sahne (1, 2 ve 3/8) |
+| Yol ayrımı ve masal burcu | Masalın ortasında seçim yapar; 3 seçimden sonra burcu çıkar | Seçimler `localStorage` içinde akıl, kalp, cesaret puanına dönüşür (4/8) |
+| Ses ve sesli okuma | "Sesi aç" ile hicaz ezgisi, "Dinle" ile masalın okunması | Ezgi ve efektler Web Audio API ile üretilir. Masalları, hazır anlatıcı kayıtları (`assets/ses/`) okur; kayıt açılmazsa `speechSynthesis` cihazdaki en doğal Türkçe sesle, cümle cümle okur (5/8) |
+| Kehanet kartları ve bilmece | Kapalı kart çevirir; anahtar sözcüklerden masalı tahmin eder | CSS 3B dönüş; Colab'daki TF-IDF anahtar sözcükleri (8/8) |
+
+Kuklaların sözleri, seçim soruları, burç ve melez kahraman yazıları site için eklenmiştir; masal metinleri değişmemiştir. Hareketi azalt ayarı açık olan cihazlarda animasyonlar durur.
+
+Yazı tipleri depoda durur: Anton, Caveat ve Inter (SIL Open Font License 1.1). Kâğıt dokuları bu proje için kodla üretilmiştir (`assets/kolaj/`).
+
+**Anlatıcı sesi yapaydır.** 48 kayıt (12 masal × 4 bölüm), [Gece-1](https://huggingface.co/baranyalcin/Gece-1) Türkçe konuşma modeliyle (Baran Yalçın, CC BY 4.0) bilgisayarda üretilmiştir. Her cümle üç kez okutulmuş, tonu en canlı okuma seçilmiş, aralara nefes payı konmuştur.
 
 ### 2. Google Colab ile metin analizi
 
@@ -54,17 +75,19 @@ Defter, masalları doğrudan bu depodaki [`data/masallar.json`](data/masallar.js
 index.html                  Site (içsel CSS + JavaScript, analiz sonuçları gömülü)
 data/masallar.json|csv      12 masalın metinleri (analiz girdisi)
 final/masal_analizi.ipynb   Google Colab metin analizi defteri (çıktılarıyla)
+assets/ses/                 Masalların yapay anlatıcı kayıtları (MP3)
+assets/kolaj/               Yazı tipleri ve kâğıt dokuları
 assets/analiz/              Defterin ürettiği grafikler, kelime bulutları, Plotly HTML, analiz_sonuclari.json
 ```
 
 ## Site özellikleri (vize)
 
-- 12 Türk masalı, yıldız haritası ve okuma penceresi
+- 12 Türk masalı, masal panosu (vizede yıldız haritası) ve okuma penceresi
 - Başlık, açıklama ve masal metni içinde arama; tür ve favori filtresi
-- Ruh hâline göre masal keşfi, günün masalı ve rastgele seçim
-- Favori yıldızlarını ve okunan masalları tarayıcıda saklama; masal pasaportu
+- Ruh hâline göre masal keşfi, günün masalı ve kehanet kartları
+- Favori masalları ve okunan masalları tarayıcıda saklama; masal pasaportu
 - Masaüstü ve mobil ekranlara uyumlu tasarım
-- HTML, CSS ve JavaScript tek `index.html` dosyasında; harici kütüphane veya yazı tipi kullanılmıyor (finalde yalnızca Vikipedi API'si için internet gerekir)
+- HTML, CSS ve JavaScript tek `index.html` dosyasında; harici kütüphane kullanılmıyor, yazı tipleri depodan yüklenir (finalde yalnızca Vikipedi API'si için internet gerekir)
 
 ## Haftalık çalışmalar
 
@@ -76,7 +99,7 @@ Masal başlıkları ve yazar/derleyen bilgileri, Atatürk Kültür Merkezi Başk
 
 ## Yapay zekâ kullanımı
 
-Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
+Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Kolaj sürümünün tasarımı, kuklaları, sahneleri, kukla sözleri, seçim soruları ve etkileşim kodları ile masalları okuyan yapay ses kayıtları da yapay zekâ (Claude) desteğiyle hazırlanmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
 
 ## Final teslim öncesi kontrol
 
