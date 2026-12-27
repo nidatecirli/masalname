@@ -99,7 +99,9 @@ Masal başlıkları ve yazar/derleyen bilgileri, Atatürk Kültür Merkezi Başk
 
 ## Yapay zekâ kullanımı
 
-Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Kolaj sürümünün tasarımı, kuklaları, sahneleri, kukla sözleri, seçim soruları ve etkileşim kodları ile masalları okuyan yapay ses kayıtları da yapay zekâ (Claude) desteğiyle hazırlanmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
+Projenin yaratıcı yönü ve son kararlar bana aittir. Kolaj yaklaşımını ben belirledim, görsel dil kendi portfolyomdaki kolaj çalışmalarımdan yola çıktı. Yıldız haritası yerine daha özgün etkileşimler ve daha insani bir anlatıcı sesi istedim, sürümleri deneyip geri bildirim verdim ve yayına onay verdim. Masal metinlerini kendi cümlelerimle yazdım.
+
+Yapay zekâdan (Claude) bu yönü uygulamaya dökerken destek aldım: kodlama, Colab defteri, API entegrasyonu, etkileşim önerileri, kukla ve sahne çizimleri, kukla sözleri, seçim soruları, belge düzenleme. Anlatıcı sesi Gece-1 modeliyle üretilmiştir.
 
 ## Final teslim öncesi kontrol
 
