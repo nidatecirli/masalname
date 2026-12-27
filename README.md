@@ -37,12 +37,14 @@ Site yırtık kâğıt, bant, polaroid, kırmızı ip ve gazeteden kesilmiş har
 | Makas masası | Bir sahneden istediği parçayı çizerek keser, sayfaya yapıştırır, söz ekler, parçalardan masal uydurur, kolajını PNG indirir | Sahne SVG'den Canvas'a çevrilir, çizilen yol kırpma maskesi olur (8/8) |
 | Kolaj kukla sahnesi | Masalı okurken kuklalar sahneyi oynar; dokununca konuşur | SVG kuklalar, 11 dekor, paragraf başına bir sahne (1, 2 ve 3/8) |
 | Yol ayrımı ve masal burcu | Masalın ortasında seçim yapar; 3 seçimden sonra burcu çıkar | Seçimler `localStorage` içinde akıl, kalp, cesaret puanına dönüşür (4/8) |
-| Ses ve sesli okuma | "Sesi aç" ile hicaz ezgisi, "Dinle" ile masalın okunması | Web Audio API ve `speechSynthesis` (5/8). Cihazdaki en doğal Türkçe ses seçilir, metin cümle cümle, nefes aralarıyla okunur |
+| Ses ve sesli okuma | "Sesi aç" ile hicaz ezgisi, "Dinle" ile masalın okunması | Ezgi ve efektler Web Audio API ile üretilir. Masalları, hazır anlatıcı kayıtları (`assets/ses/`) okur; kayıt açılmazsa `speechSynthesis` cihazdaki en doğal Türkçe sesle, cümle cümle okur (5/8) |
 | Kehanet kartları ve bilmece | Kapalı kart çevirir; anahtar sözcüklerden masalı tahmin eder | CSS 3B dönüş; Colab'daki TF-IDF anahtar sözcükleri (8/8) |
 
 Kuklaların sözleri, seçim soruları, burç ve melez kahraman yazıları site için eklenmiştir; masal metinleri değişmemiştir. Hareketi azalt ayarı açık olan cihazlarda animasyonlar durur.
 
 Yazı tipleri depoda durur: Anton, Caveat ve Inter (SIL Open Font License 1.1). Kâğıt dokuları bu proje için kodla üretilmiştir (`assets/kolaj/`).
+
+**Anlatıcı sesi yapaydır.** 48 kayıt (12 masal × 4 bölüm), [Gece-1](https://huggingface.co/baranyalcin/Gece-1) Türkçe konuşma modeliyle (Baran Yalçın, CC BY 4.0) bilgisayarda üretilmiştir. Her cümle üç kez okutulmuş, tonu en canlı okuma seçilmiş, aralara nefes payı konmuştur.
 
 ### 2. Google Colab ile metin analizi
 
@@ -73,6 +75,7 @@ Defter, masalları doğrudan bu depodaki [`data/masallar.json`](data/masallar.js
 index.html                  Site (içsel CSS + JavaScript, analiz sonuçları gömülü)
 data/masallar.json|csv      12 masalın metinleri (analiz girdisi)
 final/masal_analizi.ipynb   Google Colab metin analizi defteri (çıktılarıyla)
+assets/ses/                 Masalların yapay anlatıcı kayıtları (MP3)
 assets/kolaj/               Yazı tipleri ve kâğıt dokuları
 assets/analiz/              Defterin ürettiği grafikler, kelime bulutları, Plotly HTML, analiz_sonuclari.json
 ```
@@ -96,7 +99,7 @@ Masal başlıkları ve yazar/derleyen bilgileri, Atatürk Kültür Merkezi Başk
 
 ## Yapay zekâ kullanımı
 
-Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Kolaj sürümünün tasarımı, kuklaları, sahneleri, kukla sözleri, seçim soruları ve etkileşim kodları da yapay zekâ (Claude) desteğiyle hazırlanmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
+Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Kolaj sürümünün tasarımı, kuklaları, sahneleri, kukla sözleri, seçim soruları ve etkileşim kodları ile masalları okuyan yapay ses kayıtları da yapay zekâ (Claude) desteğiyle hazırlanmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
 
 ## Final teslim öncesi kontrol
 
