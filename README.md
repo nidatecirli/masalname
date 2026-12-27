@@ -25,6 +25,22 @@ MASALNAME, Türk halk anlatılarını deneysel bir yıldız haritası üzerinden
 - **Okuma penceresinde yıldız tozu:** Her masalın TF-IDF anahtar sözcükleri, tema izi, karakterlerin Vikipedi kartı ve "Yakın yıldız" (en benzer masal) önerisi. Analiz, okuma deneyiminin içine yerleşir.
 - **05 / Gökyüzü kütüphanesi:** 20 masal karakteri için Vikipedi'den canlı bilgi, serbest arama kutusu ve isteklerin durumunu gösteren API günlüğü.
 
+### Gölge oyunu sürümü: etkileşimli eklemeler
+
+Bütün çizimler ve sesler kodla üretilir; harici kütüphane, görsel ya da ses dosyası kullanılmaz.
+
+| Özellik | Ziyaretçi ne yapar? | Nasıl çalışır? (`index.html` içindeki bölüm) |
+|---|---|---|
+| Gölge perdesi | Masalı okurken üstteki perdede Karagöz tarzı kuklalar sahneyi oynar; kuklaya dokununca konuşur | SVG kuklalar, 11 dekor, paragraf başına bir sahne (1, 2 ve 3/7) |
+| Yol ayrımı ve masal burcu | Masalın ortasında bir seçim yapar; 3 seçimden sonra pasaportta burcu çıkar | Seçimler `localStorage` içinde akıl, kalp, cesaret puanına dönüşür (4/7) |
+| Ses ve sesli okuma | "Sesi aç" ile hicaz ezgisi ve ortam sesi, "Dinle" ile Türkçe okuma | Web Audio API ve `speechSynthesis` (5/7). Türkçe sesi olmayan tarayıcıda uyarı gösterilir |
+| Gökküre | 12 masalı taşıyan küreyi sürükleyip çevirir | Üç boyutlu noktaların döndürülüp Canvas'a izdüşümü; ipler kosinüs benzerliğinden gelir (6/7) |
+| Ay perdesi | Giriş ekranında yürüyen kuklaya dokunur, o masal açılır | CSS animasyonu ve Canvas yıldızlar (6/7) |
+| Kehanet kartları | Üç kapalı karttan birini çevirir | CSS 3B dönüş, rastgele karıştırma (7/7) |
+| Yıldız tozu bilmecesi | Anahtar sözcüklerden masalı tahmin eder, puan toplar | Colab'daki TF-IDF anahtar sözcükleri (7/7) |
+
+Kuklaların sözleri, seçim soruları ve burç yazıları site için eklenmiştir; masal metinleri değişmemiştir. Hareketi azalt ayarı açık olan cihazlarda animasyonlar durur.
+
 ### 2. Google Colab ile metin analizi
 
 Defter, masalları doğrudan bu depodaki [`data/masallar.json`](data/masallar.json) dosyasından okur (sitedeki metinle birebir aynı). Adımlar:
@@ -61,7 +77,7 @@ assets/analiz/              Defterin ürettiği grafikler, kelime bulutları, Pl
 
 - 12 Türk masalı, yıldız haritası ve okuma penceresi
 - Başlık, açıklama ve masal metni içinde arama; tür ve favori filtresi
-- Ruh hâline göre masal keşfi, günün masalı ve rastgele seçim
+- Ruh hâline göre masal keşfi, günün masalı ve kehanet kartları
 - Favori yıldızlarını ve okunan masalları tarayıcıda saklama; masal pasaportu
 - Masaüstü ve mobil ekranlara uyumlu tasarım
 - HTML, CSS ve JavaScript tek `index.html` dosyasında; harici kütüphane veya yazı tipi kullanılmıyor (finalde yalnızca Vikipedi API'si için internet gerekir)
@@ -76,7 +92,7 @@ Masal başlıkları ve yazar/derleyen bilgileri, Atatürk Kültür Merkezi Başk
 
 ## Yapay zekâ kullanımı
 
-Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
+Tasarım ve kod geliştirme, etkileşim fikirleri, hata ayıklama ve rapor düzenleme süreçlerinde yapay zekâ desteğinden yararlanılmıştır. Final aşamasında Colab defterinin, analiz bölümlerinin ve Vikipedi entegrasyonunun kodlanmasında da yapay zekâ (Claude) desteği alınmıştır. Gölge oyunu sürümündeki kuklalar, sahneler, kukla sözleri, seçim soruları ve etkileşim kodları da yapay zekâ (Claude) desteğiyle hazırlanmıştır. Masal metinleri öğrenci tarafından yazılmıştır. Proje sahibi, kullandığı kodun işleyişini sunumda açıklamalıdır.
 
 ## Final teslim öncesi kontrol
 
