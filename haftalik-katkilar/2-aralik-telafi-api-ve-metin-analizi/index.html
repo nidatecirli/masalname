@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2 Aralık telafisi: API ile masal kahramanı</title>
+<link rel="stylesheet" href="../ortak.css"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Masal kahramanı kartı</h1>
+<p>Bir kahraman yaz. <code>fetch()</code> Vikipedi API'sinden özetini ve görselini getirsin.</p>
+<form id="ara"><label for="ad">Kahraman</label> <input id="ad" value="Tilki" required> <button>Getir</button></form>
+<div id="oneriler"></div>
+<article id="kart" aria-live="polite">Henüz istek gönderilmedi.</article>
+<script src="script.js"></script>
+</body>
+</html>

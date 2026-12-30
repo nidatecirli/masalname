@@ -1,0 +1,55 @@
+{
+  "adres": "http://localhost:8103/",
+  "cihazlar": {
+    "Masaüstü 1366": {
+      "domHazirMs": 241,
+      "yuklenmeMs": 241,
+      "yatayTasma": false,
+      "hatalar": []
+    },
+    "iPad Mini": {
+      "domHazirMs": 258,
+      "yuklenmeMs": 258,
+      "yatayTasma": false,
+      "hatalar": []
+    },
+    "iPhone 13": {
+      "domHazirMs": 234,
+      "yuklenmeMs": 234,
+      "yatayTasma": false,
+      "hatalar": []
+    },
+    "Pixel 7": {
+      "domHazirMs": 247,
+      "yuklenmeMs": 247,
+      "yatayTasma": false,
+      "hatalar": []
+    }
+  },
+  "seo": {
+    "dil": "tr",
+    "baslik": "MASALNAME — Kaybolan Hikâyeler Atlası",
+    "aciklama": "Anadolu masallarını yırt, kes, yapıştır: on iki masalın kuklaları kolajdan bir dünyada yaşıyor. MASALNAME, kaybolan hikâyeler için el yapımı bir dijital atlas.",
+    "viewport": "width=device-width,initial-scale=1",
+    "ogBaslik": "MASALNAME — Kaybolan Hikâyeler Atlası",
+    "ogGorsel": "https://nidatecirli.github.io/masalname/assets/og-kapak.jpg",
+    "canonical": "https://nidatecirli.github.io/masalname/",
+    "h1": 1,
+    "h2": 11,
+    "altsizGorsel": 0,
+    "gorsel": 1,
+    "adsizDugme": 0
+  },
+  "css": {
+    "kural": 515,
+    "medya": 4,
+    "onemli": 8,
+    "haricicss": 1,
+    "icStyle": 0
+  },
+  "dosyalarKB": {
+    "index.html": 27,
+    "style.css": 57.1,
+    "script.js": 155.2
+  }
+}
