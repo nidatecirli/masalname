@@ -4,6 +4,8 @@
 
 [Canlı sayfa](https://nidatecirli.github.io/masalname/haftalik-katkilar/2-aralik-telafi-api-ve-metin-analizi/)
 
+![Canlı sayfada Tilki kartı](api-karti.jpg)
+
 Kahramanın adı yazılır, `fetch()` Vikipedi API'sine istek gönderir, gelen JSON'daki özet ve görsel karta yerleşir. Vikipedi API'si anahtar istemez. İnternet yoksa ya da sayfa bulunamazsa kart bunu söyler.
 
 ## Kelime bulutu (Colab)
