@@ -4,7 +4,7 @@ MASALNAME, Türk halk anlatılarını kesilip yapıştırılmış bir kolaj dün
 
 - **Canlı site:** https://nidatecirli.github.io/masalname/
 - **GitHub deposu:** https://github.com/nidatecirli/masalname
-- **Final sunum videosu:** _(YouTube bağlantısı buraya eklenecek)_
+- **Final sunum videosu:** https://youtu.be/etpgapS6l7U
 - **Google Colab analiz defteri:** [final/masal_analizi.ipynb](https://colab.research.google.com/github/nidatecirli/masalname/blob/main/final/masal_analizi.ipynb)
 - **Vize sunum videosu:** https://youtu.be/yj3fj8zpzHg
 
@@ -123,12 +123,6 @@ Masal başlıkları ve yazar/derleyen bilgileri, Atatürk Kültür Merkezi Başk
 Projenin yaratıcı yönü ve son kararlar bana aittir. Kolaj yaklaşımını ben belirledim, görsel dil kendi portfolyomdaki kolaj çalışmalarımdan yola çıktı. Yıldız haritası yerine daha özgün etkileşimler ve daha insani bir anlatıcı sesi istedim, sürümleri deneyip geri bildirim verdim ve yayına onay verdim. Masal metinlerini kendi cümlelerimle yazdım.
 
 Yapay zekâdan (Claude) bu yönü uygulamaya dökerken destek aldım: kodlama, Colab defteri, API entegrasyonu, etkileşim önerileri, kukla ve sahne çizimleri, kukla sözleri, seçim soruları, belge düzenleme. Anlatıcı sesi Gece-1 modeliyle üretilmiştir.
-
-## Final teslim öncesi kontrol
-
-- Final videosu 8–12 dakika olmalı, YouTube'da Listelenmemiş ya da Herkese açık olmalı; bağlantı bu README'ye ve teslim belgesine eklenmeli.
-- Colab bağlantısı gizli pencerede açılıyor mu, "Çalışma zamanı → Tümünü çalıştır" hatasız bitiyor mu kontrol edilmeli.
-- Canlı sitede "Gökyüzü kütüphanesi" bölümünde bir karaktere tıklanınca Vikipedi kartı geliyor mu kontrol edilmeli.
 
 ## Vize teslim notları
 
