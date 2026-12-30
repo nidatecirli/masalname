@@ -1,0 +1,10 @@
+form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input{font:16px Inter,Arial,sans-serif;padding:11px 12px;border:2px solid #17130f;background:#fffaf0;min-width:220px}
+#oneriler{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+#oneriler button{background:#fffaf0;color:#17130f;border:2px solid #17130f;padding:7px 13px;font-size:14px}
+#oneriler button:hover{background:#f0a41f}
+#kart{max-width:680px;background:#fffaf0;border:2px solid #17130f;padding:22px}
+#kart img{float:right;width:200px;height:200px;object-fit:cover;margin:0 0 12px 20px}
+#kart h2{font:400 32px/1.1 Anton,Impact,sans-serif;margin:0 0 8px}
+#kart::after{content:"";display:block;clear:both}
+@media(max-width:520px){body{padding:20px}#kart img{float:none;width:100%;margin:0 0 14px}}

@@ -1,0 +1,5 @@
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+figure{margin:0;background:#fffaf0;border:2px solid #17130f}
+figcaption{padding:10px 14px;font-weight:700;border-bottom:2px solid #17130f}
+svg,img{display:block;width:100%;height:auto}
+@media(max-width:900px){body{padding:18px}.ikili{grid-template-columns:1fr}}

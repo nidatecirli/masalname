@@ -12,7 +12,7 @@ MASALNAME, Türk halk anlatılarını kesilip yapıştırılmış bir kolaj dün
 
 | Bileşen | Ne yapıldı | Sitede nerede? |
 |---|---|---|
-| Web sayfasının geliştirilmesi | İki yeni bölüm (Yıldız tozu, Gökyüzü kütüphanesi), okuma penceresine "yıldız tozu" eki, menüye yeni bağlantılar | `index.html` |
+| Web sayfasının geliştirilmesi | İki yeni bölüm (Yıldız tozu, Gökyüzü kütüphanesi), okuma penceresine "yıldız tozu" eki, menüye yeni bağlantılar; kod üç dosyaya ayrıldı | `index.html`, `style.css`, `script.js` |
 | Metin analizi (Colab) | pandas, NLTK, scikit-learn ile kelime sıklığı, TF-IDF anahtar kelime, kosinüs benzerliği, tür karşılaştırması, tema sözlüğü | [`final/masal_analizi.ipynb`](final/masal_analizi.ipynb) |
 | Görselleştirme | Matplotlib, Seaborn, WordCloud ve Plotly ile 10 grafik; sitede kelime çubukları, portal biçimli kelime bulutu, masal galaksisi, tema pusulası | [`assets/analiz/`](assets/analiz/) |
 | API entegrasyonu | Vikipedi (MediaWiki) API: masal karakterlerinin ansiklopedi kartları, serbest arama, API günlüğü | "Gökyüzü kütüphanesi" bölümü ve okuma penceresi |
@@ -29,7 +29,7 @@ MASALNAME, Türk halk anlatılarını kesilip yapıştırılmış bir kolaj dün
 
 Site yırtık kâğıt, bant, polaroid, kırmızı ip ve gazeteden kesilmiş harflerle el yapımı bir kolaj gibi kuruldu. Kuklalar ve sahneler SVG olarak kodla çizilir; harici JavaScript kütüphanesi kullanılmaz.
 
-| Özellik | Ziyaretçi ne yapar? | Nasıl çalışır? (`index.html` içindeki bölüm) |
+| Özellik | Ziyaretçi ne yapar? | Nasıl çalışır? (`script.js` içindeki bölüm) |
 |---|---|---|
 | Yırtılan afiş | Girişteki afişi yukarıdan tutup aşağı doğru yırtar, arkasından masal alayı çıkar | İki yarının `clip-path` çokgeni imlecin konumundan her karede yeniden hesaplanır (6/8) |
 | Masal panosu | Polaroidleri sürükler, fırlatır; kırmızı ipleri çeker, her ip kendi notasını çalar | İpler Verlet yöntemiyle hesaplanan 13 noktalı zincirlerdir; çoğu ip Colab'daki kosinüs benzerliğinden gelir, üçü panonun köşelerini birbirine bağlar (7/8) |
@@ -72,13 +72,32 @@ Defter, masalları doğrudan bu depodaki [`data/masallar.json`](data/masallar.js
 ### Dosya yapısı
 
 ```
-index.html                  Site (içsel CSS + JavaScript, analiz sonuçları gömülü)
+index.html                  Sayfanın iskeleti ve metinleri (HTML)
+style.css                   Bütün görünüm: renkler, yerleşim, mobil uyum (harici CSS)
+script.js                   Bütün etkileşim: masallar, kuklalar, ipler, API (harici JavaScript)
+haftalik-katkilar/          8. haftadan son haftaya telafi çalışmaları
+weekly-submissions/         1-6. hafta çalışmaları
 data/masallar.json|csv      12 masalın metinleri (analiz girdisi)
 final/masal_analizi.ipynb   Google Colab metin analizi defteri (çıktılarıyla)
 assets/ses/                 Masalların yapay anlatıcı kayıtları (MP3)
 assets/kolaj/               Yazı tipleri ve kâğıt dokuları
 assets/analiz/              Defterin ürettiği grafikler, kelime bulutları, Plotly HTML, analiz_sonuclari.json
 ```
+
+### Harici CSS ve JavaScript
+
+Vizede bütün kod tek `index.html` dosyasındaydı. Finalde üçe ayrıldı: HTML içeriği, CSS görünümü, JavaScript davranışı taşır. `index.html` ötekileri şu iki satırla çağırır:
+
+```html
+<link rel="stylesheet" href="style.css">
+<script src="script.js"></script>
+```
+
+Böylece renk değiştirmek için yalnızca `style.css`, bir etkileşimi düzeltmek için yalnızca `script.js` açılır. `script` satırı sayfanın sonundadır, çünkü kod çalıştığında HTML öğelerinin hazır olması gerekir.
+
+### Kalite kontrolü
+
+Site Playwright ile masaüstü, iPad Mini, iPhone 13 ve Pixel 7 boyutlarında denendi: yatay taşma, JavaScript hatası ve kırık dosya çıkmadı. Eksik olan canonical ve paylaşım (Open Graph) etiketleri eklendi. Rapor ve kod: [`haftalik-katkilar/son-hafta-kalite-kontrol/`](haftalik-katkilar/son-hafta-kalite-kontrol/).
 
 ## Site özellikleri (vize)
 
@@ -87,9 +106,11 @@ assets/analiz/              Defterin ürettiği grafikler, kelime bulutları, Pl
 - Ruh hâline göre masal keşfi, günün masalı ve kehanet kartları
 - Favori masalları ve okunan masalları tarayıcıda saklama; masal pasaportu
 - Masaüstü ve mobil ekranlara uyumlu tasarım
-- HTML, CSS ve JavaScript tek `index.html` dosyasında; harici kütüphane kullanılmıyor, yazı tipleri depodan yüklenir (finalde yalnızca Vikipedi API'si için internet gerekir)
+- HTML, CSS ve JavaScript üç ayrı dosyada (`index.html`, `style.css`, `script.js`); harici kütüphane kullanılmıyor, yazı tipleri depodan yüklenir (finalde yalnızca Vikipedi API'si için internet gerekir)
 
 ## Haftalık çalışmalar
+
+8. haftadan son haftaya kadarki telafi çalışmaları, "Raw graph svg" ödevi ve kalite kontrolü [`haftalik-katkilar/`](haftalik-katkilar/) klasöründedir. Her çalışma kendi klasöründe, kısa açıklamasıyla durur.
 
 `weekly-submissions/` klasöründe 1–6. haftaların açıklamaları ve görsel kanıtları yer alır. Öğrenci beyanına göre 1., 2. ve 3. haftalarda derse katılım sağlanmış; 4., 5. ve 6. haftalar iş nedeniyle telafi edilmiştir. Rapor, sağlanan görsel kanıtlarla belgelenen bu altı haftayı kapsar.
 
